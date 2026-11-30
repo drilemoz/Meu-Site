@@ -70,3 +70,36 @@
 @media(prefers-reduced-motion:reduce){.article-related-item{transition:none}}
 
 .article-view .article-body h2{font-weight:700}
+
+/* v1.0.166: acabamento editorial da reportagem pública. */
+.article-view{max-width:800px;margin-block:24px 48px}
+.article-view h1{font-size:clamp(28px,4.1vw,44px);line-height:1.15;letter-spacing:-.035em;margin:12px 0}
+.article-view .article-summary{font-size:clamp(16px,2vw,20px);line-height:1.55;margin-bottom:16px}
+.article-view .article-byline{font-size:13px;margin:0 0 12px;gap:6px 12px}
+.article-view .article-byline>span:not(:last-child){border:0;padding:0}
+.article-view .article-author{flex-basis:100%}
+.article-view .article-share{border-block:1px solid #e1e8f2;padding:6px 0;margin:0 0 18px;gap:8px}
+.article-view .article-reading-time{margin-right:auto;background:transparent;border:0;padding:0;color:#52657d;font-weight:600}
+.article-view .article-share button.article-tool{border-radius:50%;background:#f5f8fc}
+.article-view .article-figure{border:0;background:transparent;margin:18px 0 24px;border-radius:0;overflow:visible}
+.article-view .article-figure img{border-radius:12px;max-height:680px;object-fit:contain}
+.article-view .article-figure figcaption{background:transparent;padding:9px 0 0;line-height:1.5}
+.article-view .article-image-credit{display:block;font-size:12px;color:#52657d;margin-top:3px}
+.article-view .article-body{max-width:70ch;font-size:17px;line-height:1.75}
+.article-view .article-body p{font-size:inherit;line-height:inherit;margin:0 0 1em}
+.article-view .article-body :is(h2,h3){letter-spacing:-.02em;margin:1.35em 0 .55em}
+.article-view .article-body li{margin-bottom:.35em}
+.article-view .article-source{border:1px solid #e1e8f2;border-radius:12px;padding:14px 16px;overflow-wrap:anywhere}
+.article-view .article-source h2{font-size:18px;margin-bottom:8px}
+.article-view .news-gallery-item{border-radius:10px}
+.article-view .article-related-content strong{font-size:15px;display:block;overflow:visible}
+.article-view .article-related-content small{font-size:12px}
+.article-view .article-related-item:focus-visible,.article-view .article-tool:focus-visible{outline:2px solid #1260ce;outline-offset:3px}
+@media(max-width:760px){
+ .article-view{margin-block:16px 32px}
+ .article-view h1{font-size:clamp(25px,6.6vw,32px)}
+ .article-view .article-summary{font-size:16px}
+ .article-view .article-body{font-size:16px;line-height:1.75}
+ .article-view .article-related-item img{width:104px;flex-basis:104px;aspect-ratio:4/3;align-self:center}
+ .article-view .article-related-content strong{font-size:14px}
+}

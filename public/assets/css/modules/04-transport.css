@@ -50,3 +50,17 @@
 .bus-search-explain{font-size:13px;padding-top:12px;margin:0 0 15px}
 .bus-search-toggle:focus-visible{outline:3px solid #347ef8;outline-offset:-3px}
 @media(max-width:650px){.bus-search-toggle{padding:12px 14px}.bus-search-expanded{padding:0 14px 16px}.bus-search-toggle-copy small{font-size:11px}}
+
+/* 1.0.167 — transporte público, sem alterar consultas */
+.portal-transport .bus-page-intro{padding:18px 0 14px}
+.portal-transport .bus-header-copy h1{display:flex;align-items:center;gap:10px;letter-spacing:-.035em;font-size:clamp(24px,4vw,36px)}
+.portal-transport .bus-header-copy h1 svg{width:30px;height:30px;flex:none;color:var(--blue)}
+.portal-transport .bus-info-icon{display:none}
+.portal-transport .bus-search-surface,.portal-transport .bus-trip-row{box-shadow:none;border-color:var(--line);border-radius:14px}
+.portal-transport .bus-search-form input{min-height:44px;font-size:16px}
+.portal-transport .bus-search-toggle:focus-visible,.portal-transport .bus-search-form :is(input,button):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.portal-transport .bus-next-card{background:#164780;box-shadow:none;border-radius:16px}
+.portal-transport .bus-next-main strong,.portal-transport .bus-date-pill strong{font-variant-numeric:tabular-nums}
+.portal-transport .bus-trip-info{overflow-wrap:anywhere}
+.portal-transport .bus-results-head h2{overflow-wrap:anywhere;line-height:1.25}
+@media(max-width:650px){.portal-transport .bus-next-main{padding:16px 0}.portal-transport .bus-next-main strong{font-size:clamp(18px,6vw,30px);overflow-wrap:anywhere}.portal-transport .bus-trip-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 12px}.portal-transport .bus-trip-countdown{grid-column:2;justify-self:start;white-space:normal}.portal-transport .bus-results-head{flex-wrap:wrap}.portal-transport .bus-next-top{flex-wrap:wrap}}

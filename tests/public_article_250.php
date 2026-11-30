@@ -61,7 +61,7 @@ assert(str_contains($html,'&lt;script&gt;alert(1)&lt;/script&gt;'));
 assert(str_contains($html,'· Exemplo'));
 assert(str_contains($html,'id="texto-da-noticia"'));
 assert(strpos($html,'data-share-trigger')<strpos($html,'data-share-copy'));
-assert(strpos($html,'data-share-copy')<strpos($html,'article-reading-time'));
+assert(strpos($html,'article-reading-time')<strpos($html,'data-share-trigger'));
 [$byline,]=render_article(false,8,' Autora <Teste> ',0);
 assert(str_contains($byline,'Fonte: <strong>Autora &lt;Teste&gt;</strong>'));
 assert(str_contains($byline,'>1 visualização</span>'));

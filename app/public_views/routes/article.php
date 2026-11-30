@@ -25,23 +25,23 @@ if ((int)($article['category_id'] ?? 0) > 0) {
     <span><?= number_format($articleViews,0,',','.') ?> <?= $articleViews === 1 ? 'visualização' : 'visualizações' ?></span>
   </div>
   <div class="article-share" data-public-share data-share-url="<?= h(news_link($article)) ?>" data-share-title="<?= h($article['title']) ?>" role="group" aria-label="Ações e tempo de leitura da notícia">
+    <span class="article-tool article-reading-time" title="Tempo estimado de leitura">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <?= $articleReadingMinutes ?> min de leitura
+    </span>
     <button type="button" class="article-tool" data-share-trigger aria-label="Compartilhar" title="Compartilhar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
     </button>
     <button type="button" class="article-tool" data-share-copy aria-label="Copiar link" title="Copiar link">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13.5 4-4m-6.7 2.1-2.8 2.8a3.6 3.6 0 0 0 5.1 5.1l2.8-2.8m-.8-9.4 2.8-2.8a3.6 3.6 0 0 1 5.1 5.1l-2.8 2.8"/></svg>
     </button>
-    <span class="article-tool article-reading-time" title="Tempo estimado de leitura">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <?= $articleReadingMinutes ?> min de leitura
-    </span>
     <span class="article-share-status" data-share-status role="status" aria-live="polite"></span>
     <input class="article-share-manual" type="text" data-share-manual aria-label="Link da notícia para copiar manualmente" readonly hidden>
   </div>
   <?php $extraCategories=[];try{$xc=$db->prepare('SELECT c.name,c.slug FROM article_categories ac JOIN categories c ON c.id=ac.category_id WHERE ac.article_id=? AND c.id<>? ORDER BY c.name');$xc->execute([(int)$article['id'],(int)$article['category_id']]);$extraCategories=$xc->fetchAll();}catch(PDOException){} ?>
   <?php if($extraCategories): ?><div class="news-extra-cats"><strong>Também em:</strong><?php foreach($extraCategories as $xc): ?><a href="<?= h(url(['p'=>'categoria','slug'=>$xc['slug']])) ?>"><?= h($xc['name']) ?></a><?php endforeach; ?></div><?php endif; ?>
   <?php if ($article['is_demo']): ?><div class="alert article-note"><?php if(($article['source_name']??'')==='Exemplo fictício para aprendizado'): ?><strong>EXEMPLO FICTÍCIO.</strong> Os lugares, situações e detalhes desta matéria são inventados para ensinar o editor e não descrevem acontecimentos reais.<?php else: ?><strong>Acervo de referência — matéria demonstrativa.</strong> Este resumo é um exemplo de layout, não é apuração própria sobre Iguatama. Consulte a fonte original e substitua o conteúdo antes de divulgar.<?php endif; ?></div><?php endif; ?>
-  <figure class="article-figure"><img loading="eager" decoding="async" fetchpriority="high" data-image-fallback="/assets/img/cidade.jpg" src="<?= h(asset_image($article['image'])) ?>" alt="<?= h(($article['cover_alt']??'') ?: (($article['image_caption']??'') ?: 'Imagem de apoio da notícia')) ?>"><figcaption><?= h(($article['image_caption'] ?? '') ?: 'Imagem de apoio editorial.') ?><?php if(!empty($article['image_credit'])): ?> <span>· <?= h($article['image_credit']) ?></span><?php endif; ?></figcaption></figure>
+  <figure class="article-figure"><img loading="eager" decoding="async" fetchpriority="high" data-image-fallback="/assets/img/cidade.jpg" src="<?= h(asset_image($article['image'])) ?>" alt="<?= h(($article['cover_alt']??'') ?: (($article['image_caption']??'') ?: 'Imagem de apoio da notícia')) ?>"><figcaption><?= h(($article['image_caption'] ?? '') ?: 'Imagem de apoio editorial.') ?><?php if(!empty($article['image_credit'])): ?> <span class="article-image-credit">Crédito: <?= h($article['image_credit']) ?></span><?php endif; ?></figcaption></figure>
   <div class="article-body" id="texto-da-noticia"><?php if($articleStructured){news_render_blocks($articleStructured);ad_display_slot($db,'p04');}else ad_article_body($db,$article['body']); ?></div>
   <?php $gallery=article_media($db,(int)$article['id']); $photos=array_values(array_filter($gallery,static fn($m)=>$m['kind']==='image'));$docs=array_values(array_filter($gallery,static fn($m)=>$m['kind']==='attachment')); ?>
   <?php if($photos): ?>

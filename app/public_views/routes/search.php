@@ -8,5 +8,5 @@
     <button type="submit">Buscar</button><a href="<?= h(url(['p'=>'buscar'])) ?>">Limpar</a>
   </form>
   <p class="archive-results" role="status"><?= number_format($archive['total'],0,',','.') ?> notícia(s) encontrada(s) · Página <?= $archive['page'] ?> de <?= $archive['pages'] ?></p>
-  <?php if($archive['rows']): ?><div class="cards-grid archive-cards"><?php foreach($archive['rows'] as $a) news_card($a); ?></div><?php else: ?><p class="empty-text">Nenhuma notícia encontrada com esses filtros.</p><?php endif; ?>
+  <?php if($archive['rows']): ?><div class="cards-grid archive-cards"><?php foreach($archive['rows'] as $a) news_card($a); ?></div><?php else: ?><p class="empty-text archive-empty">Nenhuma notícia encontrada com esses filtros.</p><?php endif; ?>
   <?php archive_navigation($archive,'buscar',$search,$archiveCatSlug,$archiveDays); ?>

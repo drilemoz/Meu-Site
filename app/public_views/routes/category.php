@@ -6,5 +6,5 @@
     <button type="submit">Filtrar</button><?php if($archiveDays): ?><a href="<?= h(cat_link($category)) ?>">Limpar</a><?php endif; ?>
   </form>
   <p class="archive-results" role="status"><?= number_format($archive['total'],0,',','.') ?> notícia(s) encontrada(s) · Página <?= $archive['page'] ?> de <?= $archive['pages'] ?></p>
-  <?php if($archive['rows']): ?><div class="cards-grid archive-cards"><?php foreach($archive['rows'] as $a) news_card($a); ?></div><?php else: ?><p class="empty-text">Nenhuma notícia publicada neste período.</p><?php endif; ?>
+  <?php if($archive['rows']): ?><div class="cards-grid archive-cards"><?php foreach($archive['rows'] as $a) news_card($a); ?></div><?php else: ?><p class="empty-text archive-empty">Nenhuma notícia publicada neste período.</p><?php endif; ?>
   <?php archive_navigation($archive,'categoria','',(string)$category['slug'],$archiveDays); ?>

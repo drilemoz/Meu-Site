@@ -1,4 +1,9 @@
-## 1.0.165 — Redesign da página inicial (2026-11-30)
+## 1.0.167 — Páginas internas (2026-11-30)
+
+- Editorias e pesquisa com filtros responsivos, cartões compactos, paginação acessível e estados vazios; transporte com horários legíveis e cartões compactos. Schema 39 preservado.
+- Validação visual no navegador e em produção pendente.
+
+## 1.0.166 — Redesign da página inicial (2026-11-30)
 
 - Destaque com imagem e texto separados, data e link editorial; cartões recentes e seções com proporções consistentes; ônibus com SVG e contagem preservada. Estilos restritos à home. Configurações, schema 39 e backup v13 mantidos.
 - Validação visual em produção pendente.

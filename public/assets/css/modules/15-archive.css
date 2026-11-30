@@ -331,3 +331,21 @@
  .backup-file-row{gap:7px;padding:9px 7px}.backup-file-icon{width:30px;height:30px;font-size:17px}
  .backup-file-actions{gap:5px}.backup-item-menu{width:min(270px,80vw)}
 }
+
+/* 1.0.167 — arquivos editoriais públicos */
+.portal-archive .archive-head{padding:22px 0 12px;margin:0;background:none;border:0;border-radius:0;box-shadow:none}
+.portal-archive .archive-head>span{font-size:11px;letter-spacing:.08em;color:var(--blue);font-weight:700}
+.portal-archive .archive-head h1{font-size:clamp(25px,4vw,38px);line-height:1.2;letter-spacing:-.035em;margin:8px 0;overflow-wrap:anywhere}
+.portal-archive .archive-head p{color:var(--muted);margin:0;line-height:1.5}
+.portal-archive .archive-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto auto;align-items:end;background:#f5f8fc;border-color:var(--line);padding:14px;gap:10px}
+.portal-archive .archive-filter-search{grid-column:1/-1}
+.portal-archive .archive-filters input,.portal-archive .archive-filters select{min-height:44px;font-size:16px}
+.portal-archive .archive-filters button,.portal-archive .archive-filters>a{min-height:44px}
+.portal-archive .archive-filters :is(input,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.portal-archive .archive-cards .news-card{min-width:0}
+.portal-archive .archive-cards .thumb{aspect-ratio:16/9;height:auto;overflow:hidden}
+.portal-archive .archive-cards .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.portal-archive .archive-cards h3{line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}
+.portal-archive .archive-empty{padding:24px 16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+.portal-archive .archive-pagination :is(a,.archive-page-current){min-height:44px;min-width:44px}
+@media(max-width:760px){.portal-archive .archive-head{padding:12px 0 6px}.portal-archive .archive-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.portal-archive .archive-filters label:only-of-type{grid-column:1/-1}.portal-archive .archive-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.portal-archive .archive-cards .news-card{display:grid;grid-template-columns:minmax(80px,29%) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}.portal-archive .archive-cards .thumb{aspect-ratio:4/3}.portal-archive .archive-cards h3{font-size:15px;margin:0 0 6px}.portal-archive .archive-cards .news-meta{font-size:11px}}
