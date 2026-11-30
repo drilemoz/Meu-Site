@@ -21,3 +21,11 @@
 .public-page[data-portal-theme=dark] :is(.submit-story){background:#087b49;color:#fff}
 .public-page[data-portal-theme=dark] :is(.article-body blockquote,.article-note,.article-body pre,.article-body table,.article-body th,.article-body td){background:var(--portal-raised);color:var(--deep);border-color:var(--line)}
 .public-page[data-portal-theme=dark] :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* Keep the departure card blue in both themes; its children use light text. */
+.public-page[data-portal-theme=dark] .portal-transport .bus-next-card{background:#164780;color:#fff;border-color:#426b97}
+.public-page[data-portal-theme=dark] .portal-transport .bus-next-main{color:#fff}
+.public-page[data-portal-theme=dark] .article-view .article-reading-time{color:var(--muted)}
+.public-page[data-portal-theme=dark] .article-view .article-share button.article-tool{background:var(--portal-raised);color:var(--deep);border-color:var(--line)}
+.public-page :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.public-page,.public-page *{scroll-behavior:auto!important}}

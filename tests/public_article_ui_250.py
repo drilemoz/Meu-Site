@@ -28,7 +28,7 @@ with sync_playwright() as p:
         assert page.locator('.article-author').inner_text()=='Fonte: Redação'
         controls=[page.get_by_role('button',name='Compartilhar'),page.get_by_role('button',name='Copiar link'),page.locator('.article-reading-time')]
         boxes=[control.bounding_box() for control in controls]
-        assert boxes[0]['x']<boxes[1]['x']<boxes[2]['x']
+        assert boxes[2]['x']<boxes[0]['x']<boxes[1]['x']
         assert len({box['y'] for box in boxes})==1 and all(box['height']>=44 for box in boxes), (width,boxes)
         assert not page.locator('[data-share-manual]').is_visible()
         assert page.locator('.article-share-status').bounding_box()['width']<=1

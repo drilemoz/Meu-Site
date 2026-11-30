@@ -1,3 +1,11 @@
+## 1.0.175 — Auditoria e acabamento
+
+- Contratos de regressão editorial alinhados à assistência Gemini e à ordem de leitura solicitada; contraste do transporte e ações da reportagem no tema escuro, foco visível e preferência de movimento reduzido. Schema 39 preservado.
+
+## 1.0.174 — Estimativas de viagens
+
+Estimativas públicas baseadas em horários cadastrados de trajetos equivalentes da mesma empresa. Sem dados comparáveis, mantém a chegada a confirmar. Sem alteração de schema.
+
 ## 1.0.173 — Assistência editorial Gemini
 
 - Análise consultiva de consistência, fontes, categoria e SEO; sugestões de descrição limitadas a 150 caracteres. Sem publicação automática ou migração.
