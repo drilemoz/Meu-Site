@@ -1,3 +1,7 @@
+## 1.0.173 — Assistência editorial Gemini
+
+- Análise consultiva de consistência, fontes, categoria e SEO; sugestões de descrição limitadas a 150 caracteres. Sem publicação automática ou migração.
+
 ## 1.0.172 — Correções de regressão CI
 
 - Contrato CSS de 21 módulos, inicialização defensiva da view Gemini, testes de diagnóstico e integrações atualizados e metadados sincronizados. Schema 39 preservado.

@@ -15,7 +15,7 @@
                 if(!is_string($_POST[$field]??null))throw new InvalidArgumentException('Texto de entrada inválido.');
             $job=igua_gemini_prompt($_POST['task'],$_POST['title'],$_POST['summary'],$_POST['body']);
             $_SESSION['igua_gemini_suggest_time']=time(); // registra antes de consumir cota
-            $answer=igua_gemini_send($cfg,$job['prompt'],($_POST['task']==='body'?2200:350));
+            $answer=igua_gemini_send($cfg,$job['prompt'],(in_array($_POST['task'],['body','audit'],true)?2200:350));
             $answer=trim($answer);
             if(strlen($answer)>$job['limit']*5 || ulen($answer)>$job['limit'])
                 throw new RuntimeException('A sugestão excedeu o tamanho do campo. Edite sua matéria antes de repetir.');

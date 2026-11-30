@@ -145,10 +145,11 @@ function igua_gemini_diagnostic(Throwable $e): array {
 
 function igua_gemini_prompt(string $task,string $title,string $summary,string $body): array {
     $jobs=[
+        'audit'=>['Faça uma análise editorial sem reescrever a matéria. Aponte possíveis inconsistências, fatos que exigem confirmação, fontes faltantes, sugestões de categoria e melhorias de SEO. Não afirme ter consultado fontes externas. Organize em parágrafos curtos.','audit',4000],
         'title'=>['Manchete jornalística clara em uma linha, até 110 caracteres.','title',220],
-        'summary'=>['Resumo jornalístico objetivo com frase inteira, 80 a 155 caracteres.','summary',480],
+        'summary'=>['Resumo jornalístico objetivo com frase inteira, até 150 caracteres.','summary',150],
         'body'=>['Corrija somente ortografia, gramática e clareza do texto da matéria. Preserve parágrafos e todos os fatos. Não acrescente fatos.','body',12000],
-        'seo'=>['Metadescrição de uma ou duas frases completas, de 80 a 155 caracteres, sem reticências.','seo_description',320],
+        'seo'=>['Metadescrição de uma ou duas frases completas, de até 150 caracteres, sem reticências.','seo_description',150],
     ];
     if(!isset($jobs[$task]))throw new InvalidArgumentException('Sugestão Gemini desconhecida.');
     if(strlen($title)>1000||strlen($summary)>1800||strlen($body)>12000)throw new InvalidArgumentException('Texto da notícia muito longo para esta consulta.');

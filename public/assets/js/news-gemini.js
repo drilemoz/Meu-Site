@@ -16,11 +16,11 @@
  let controller=null;
  let timer=null;
  const report=code=>window.IguaAdminErrors?.report?.(code);
- const names={title:'Manchete',summary:'Descrição',body:'Matéria',seo:'Descrição SEO'};
+ const names={title:'Manchete',summary:'Descrição',body:'Matéria',seo:'Descrição SEO',audit:'Análise editorial'};
  const close=()=>{if(controller)controller.abort();if(dialog.open)dialog.close();};
  dialog.querySelectorAll('[data-news-gemini-close]').forEach(btn=>btn.addEventListener('click',close));
  dialog.addEventListener('close',()=>{if(controller)controller.abort();current=null;apply.disabled=true;if(originButton?.isConnected)originButton.focus({preventScroll:true});originButton=null;});
- suggestion.addEventListener('input',()=>{apply.disabled=pending||!suggestion.value.trim()||!current;});
+ suggestion.addEventListener('input',()=>{apply.disabled=pending||!suggestion.value.trim()||!current||current==='audit';});
  const modalOpen=button=>{
    if(dialog.open)return;
    if(!window.IguaAdminModal?.open?.(dialog,button))dialog.showModal();
@@ -47,16 +47,16 @@
        throw Error(typeof data?.message==='string'&&data.message.length<350?data.message:
          'Não foi possível consultar o Gemini (HTTP '+response.status+').');
      }
-     const expected={title:'title',summary:'summary',body:'body',seo:'seo_description'}[task];
+     const expected={title:'title',summary:'summary',body:'body',seo:'seo_description',audit:'audit'}[task];
      if(data.field!==expected)throw Error('Resposta inesperada.');
      current=data.field;
      suggestion.value=data.suggestion;
-     feedback.textContent='Sugestão recebida. Confira os fatos antes de aplicar.';
+     feedback.textContent=task==='audit'?'Análise consultiva: nenhuma fonte externa foi verificada.':'Sugestão recebida. Confira os fatos antes de aplicar.';
    }catch(error){
      if(timedOut){feedback.textContent='Tempo esgotado (38 s). Confira a conexão e o teste da API em Integrações.';report('GEMINI_TIMEOUT');}
      else if(error.name==='AbortError')feedback.textContent='Consulta cancelada.';
      else {feedback.textContent=error.message||'Erro ao consultar a API. Verifique Integrações.';report('GEMINI_HTTP');}
-   }finally{clearTimeout(timer);timer=null;controller=null;pending=false;apply.disabled=!current||!suggestion.value.trim();}
+   }finally{clearTimeout(timer);timer=null;controller=null;pending=false;apply.disabled=!current||current==='audit'||!suggestion.value.trim();}
  }
  form.querySelectorAll('[data-news-gemini]').forEach(button=>button.addEventListener('click',()=>request(button)));
  function applyTextToVisual(value){
@@ -73,11 +73,11 @@
    visual.dispatchEvent(new Event('input',{bubbles:true}));
  }
  apply.addEventListener('click',()=>{
-   if(!current||pending)return;
+   if(!current||current==='audit'||pending)return;
    const selected=suggestion.value.trim();
    const target=field(current);
    if(!selected||!target)return;
-   const maxLength=target.maxLength>0?target.maxLength:12000;
+   const maxLength=['summary','seo_description'].includes(current)?150:(target.maxLength>0?target.maxLength:12000);
    if([...selected].length>maxLength){
      feedback.textContent='A sugestão está acima do limite deste campo. Reduza-a antes de aplicar.';return;
    }
