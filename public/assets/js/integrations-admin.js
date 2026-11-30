@@ -196,6 +196,8 @@
   const geminiTestForm=hub.querySelector('[data-gemini-test-form]');
   const geminiTestResult=geminiTestDialog?.querySelector('[data-gemini-test-result]');
   const geminiTestRun=geminiTestDialog?.querySelector('[data-gemini-test-run]');
+  const geminiDraft=(operation='test')=>{const data=new FormData(geminiTestForm);const form=hub.querySelector('#int-gemini-save-form');for(const name of ['gemini_key','gemini_model'])data.set(name,form.elements[name].value);data.set('gemini_operation',operation);return data;};
+  hub.querySelector('[data-gemini-models]')?.addEventListener('click',async event=>{const button=event.currentTarget;const status=hub.querySelector('[data-gemini-model-status]');button.disabled=true;status.textContent='Consultando…';try{const response=await fetch(geminiTestForm.action,{method:'POST',credentials:'same-origin',body:geminiDraft('models')});const data=await response.json();if(!data.ok)throw new Error(data.message||'Consulta indisponível');const list=hub.querySelector('#gemini-model-options');list.replaceChildren(...data.models.map(model=>{const option=document.createElement('option');option.value=model;return option;}));status.textContent=data.models.length+' modelos encontrados. Selecione no campo de modelo.';}catch(e){status.textContent=e.message;}finally{button.disabled=false;}});
   let geminiTestBusy=false;
   let geminiTestOpener=null;
   if(geminiTestDialog && geminiTestForm && geminiTestResult && geminiTestRun && typeof geminiTestDialog.showModal==='function'){
@@ -207,7 +209,7 @@
     hub.querySelectorAll('[data-gemini-test-open]').forEach(button=>button.addEventListener('click',()=>{
       if(geminiTestBusy)return;
       geminiTestOpener=button;
-      report('O modelo configurado será consultado agora, somente se você iniciar o teste.');
+      report('O modelo informado no formulário será consultado agora, somente se você iniciar o teste.');
       geminiTestRun.disabled=false;
       if(!geminiTestDialog.open)geminiTestDialog.showModal();
     }));
@@ -222,14 +224,14 @@
       geminiTestDialog.querySelectorAll('[data-gemini-test-close]').forEach(button=>{button.disabled=true;});
       report('Conectando ao Google Gemini…\nVerificando o modelo e a resposta real da API.');
       try{
-        const response=await fetch(geminiTestForm.action,{method:'POST',credentials:'same-origin',headers:{Accept:'application/json'},body:new FormData(geminiTestForm)});
+        const response=await fetch(geminiTestForm.action,{method:'POST',credentials:'same-origin',headers:{Accept:'application/json'},body:geminiDraft()});
         const type=response.headers.get('content-type')||'';
         if(!type.includes('application/json'))throw new Error('O servidor não retornou um diagnóstico JSON. Verifique a sessão administrativa ou o PHP da hospedagem.');
         const data=await response.json();
         if(response.ok && data.ok){report('Conexão confirmada.\nModelo: '+String(data.model||'configurado')+'\n'+String(data.message||''),'is-success');}
         else{
           const http=data.http_status || response.status;
-          const code=http?'HTTP '+http+' · ':'';
+          const code=data.http_status?'HTTP '+http+' · ':'';
           report(code+String(data.message||'Não foi possível completar o teste.')+'\n'+String(data.advice||'Consulte a Central de Saúde.'),'is-error');
         }
       }catch(error){report('Falha ao consultar o servidor do portal. '+(error instanceof Error?error.message:'Verifique conexão e sessão.'),'is-error');}

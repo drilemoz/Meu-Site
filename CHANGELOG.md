@@ -1,3 +1,7 @@
+## 1.0.171 — Configuração Gemini
+
+- Teste de credenciais não salvas, consulta de modelos e alternativa para falhas temporárias.
+
 ## 1.0.170 — Diagnósticos administrativos
 
 - Ajuda textual responsiva, ações sem sobreposição, correção da coluna de título do sitemap legal e categoria sanitizada de erros JavaScript. Schema inalterado.

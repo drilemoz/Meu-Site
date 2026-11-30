@@ -18,7 +18,7 @@ if(in_array($action,['integrations_gemini_save','integrations_gemini_remove','in
         $input=$_POST['gemini_key']??'';$model=$_POST['gemini_model']??'';
         if(!is_string($input)||!is_string($model))throw new InvalidArgumentException('Dados Gemini inválidos.');
         $key=trim($input)!==''?igua_gemini_key($input):($existing['key']??'');
-        igua_gemini_store($key,$model,isset($_POST['gemini_enabled']));
+        igua_gemini_store($key,$model,isset($_POST['gemini_enabled']),null,(string)($_POST['gemini_fallback']??''));
         unset($_SESSION['igua_gemini_test']);
         igua_security_event('settings_changed','gemini_settings_updated');
         flash('Configuração privada do Gemini salva. Use Testar API para confirmar a conexão.');
@@ -29,12 +29,19 @@ if(in_array($action,['integrations_gemini_save','integrations_gemini_remove','in
         flash('Chave Gemini removida do armazenamento privado.');
     }else{
         $credentials=igua_gemini_read();
-        if($credentials===null)throw new InvalidArgumentException('Salve primeiro a chave do Gemini.');
+        $https=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off');
+        if(PHP_SAPI!=='cli'&&!$https&&!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true))throw new RuntimeException('Use HTTPS para testar credenciais.');
+        $input=(string)($_POST['gemini_key']??'');
+        $key=igua_gemini_key(trim($input)!==''?$input:($credentials['key']??''));
+        $listing=($_POST['gemini_operation']??'')==='models';
+        $saved=$credentials;
+        $credentials=['key'=>$key,'model'=>$listing?'gemini-list':igua_gemini_model((string)($_POST['gemini_model']??$saved['model']??'')),'enabled'=>true];
         $previous=(int)($_SESSION['igua_gemini_attempt']??0);
         if(time()-$previous<30)throw new RuntimeException('Aguarde 30 segundos antes de repetir o teste.');
         $_SESSION['igua_gemini_attempt']=time();
+        if($listing){header('Content-Type: application/json; charset=UTF-8');header('Cache-Control: private, no-store');echo json_encode(['ok'=>true,'models'=>igua_gemini_models($key)]);exit;}
         igua_gemini_test($credentials);
-        $_SESSION['igua_gemini_test']=['ok'=>true,'model'=>$credentials['model'],'time'=>time()];
+        if($saved && $saved['key']===$key && $saved['model']===$credentials['model'])$_SESSION['igua_gemini_test']=['ok'=>true,'model'=>$credentials['model'],'time'=>time()];
         igua_security_event('admin_action','gemini_connection_test');
         if(($_POST['gemini_ajax']??'')==='1'){
             header('Content-Type: application/json; charset=UTF-8');

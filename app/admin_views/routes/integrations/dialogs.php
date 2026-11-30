@@ -1,7 +1,7 @@
   <dialog id="gemini-test-dialog" class="igua-modal igua-modal--narrow igua-gemini-test-dialog" aria-labelledby="gemini-test-title" aria-modal="true">
     <div class="igua-gemini-test-shell">
       <header><h2 id="gemini-test-title">Teste da API Gemini</h2><button type="button" class="btn outline" data-gemini-test-close aria-label="Fechar diagnóstico">×</button></header>
-      <div class="igua-gemini-test-body"><p>O teste envia uma solicitação mínima ao modelo salvo. Pode consumir cota e não altera notícias.</p>
+      <div class="igua-gemini-test-body"><p>O teste envia uma solicitação mínima ao modelo informado no formulário. Pode consumir cota e não altera notícias.</p>
         <div data-gemini-test-result role="status" aria-live="polite">Toque em Iniciar teste para consultar a API.</div>
         <div class="igua-gemini-test-actions"><button type="button" class="btn outline" data-gemini-test-close>Fechar</button><button type="button" class="btn primary" data-gemini-test-run>Iniciar teste</button></div>
       </div>
