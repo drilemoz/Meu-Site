@@ -191,3 +191,28 @@
     if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && !event.defaultPrevented && field.getAttribute('aria-expanded') !== 'true') setSearch(false, true);
   });
 })();
+
+// Detalhes públicos: conteúdo textual, sem HTML vindo dos dados.
+(() => {
+  const dialog = document.getElementById('busDetailDialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const fields = dialog.querySelector('.bus-detail-fields');
+  let trigger;
+  const open = card => {
+    let details;
+    try { details = JSON.parse(card.dataset.busDetails); } catch { return; }
+    fields.replaceChildren();
+    Object.entries(details).forEach(([label, value]) => {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = label; dd.textContent = value; fields.append(dt, dd);
+    });
+    trigger = card; dialog.showModal();
+  };
+  document.querySelectorAll('[data-bus-details]').forEach(card => {
+    card.addEventListener('click', () => open(card));
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(card); }
+    });
+  });
+  dialog.addEventListener('close', () => trigger?.focus());
+})();

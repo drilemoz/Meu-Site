@@ -34,6 +34,7 @@ ORDER = (
     '18-file-manager.css',
     '19-server-info.css',
     '20-dns-diagnostic.css',
+    '21-public-theme.css',
 )
 OUTPUT = CSS / 'style.css'
 

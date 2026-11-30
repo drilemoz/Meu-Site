@@ -1,3 +1,12 @@
+## 1.0.169 — Transporte compacto
+
+- Partidas clicáveis com detalhes, contagem alinhada, destaque sem link redundante. Schema inalterado.
+
+## 1.0.168 — Aparência pública (2026-11-30)
+
+- Temas claro, escuro e automático, preferência local do visitante e rodapé compacto. Administração e schema 39 preservados.
+- Homologação visual e MariaDB pendentes.
+
 ## 1.0.167 — Páginas internas (2026-11-30)
 
 - Editorias e pesquisa com filtros responsivos, cartões compactos, paginação acessível e estados vazios; transporte com horários legíveis e cartões compactos. Schema 39 preservado.

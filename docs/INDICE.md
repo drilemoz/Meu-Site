@@ -1,3 +1,8 @@
+## 1.0.168 — Aparência pública (2026-11-30)
+
+- Temas claro, escuro e automático, preferência local do visitante e rodapé compacto. Administração e schema 39 preservados.
+- Homologação visual e MariaDB pendentes.
+
 ## 1.0.164 — Navegação pública compacta (2026-11-30)
 
 - Cabeçalho móvel compacto, busca expansível com sugestões existentes, menu lateral sobreposto e ícones SVG locais. Barra inferior com seleção destacada. Configurações editoriais, schema 39 e backup v13 preservados.
