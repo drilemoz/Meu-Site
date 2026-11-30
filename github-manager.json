@@ -2,7 +2,7 @@
   "product": "Meu Site",
   "name": "meu_site",
   "displayName": "Meu Site",
-  "version": "1.0.169",
+  "version": "1.0.170",
   "packageFormat": 2,
   "projectType": "web",
   "framework": "PHP",

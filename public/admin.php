@@ -199,7 +199,7 @@ if($action==='admin_error_event'){
     $used=(int)($_SESSION['igua_client_diag_count']??0);
     if($used>=24){http_response_code(429);exit;}
     $_SESSION['igua_client_diag_count']=$used+1;
-    igua_health_log($code);
+    igua_health_log($code,null,igua_error_diagnostics_client_kind($_POST['kind']??null));
     header('Cache-Control: no-store');http_response_code(204);exit;
 }
 

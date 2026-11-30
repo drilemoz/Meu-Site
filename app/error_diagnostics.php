@@ -37,3 +37,8 @@ function igua_error_diagnostics_client_code(mixed $value): ?string {
     $allowed=['MEDIA_HTTP','MEDIA_TIMEOUT','GEMINI_HTTP','GEMINI_TIMEOUT','JS_RUNTIME','JS_PROMISE'];
     return in_array($value,$allowed,true)?$value:null;
 }
+
+/** Categoria fixa: não registra mensagens, URLs ou dados do usuário. */
+function igua_error_diagnostics_client_kind(mixed $value): ?string {
+    return is_string($value)&&in_array($value,['TypeError','ReferenceError','SyntaxError','RangeError','URIError','EvalError','Error','Other'],true)?$value:null;
+}

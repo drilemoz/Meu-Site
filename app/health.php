@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /** Diagnósticos somente para administradores. Nunca incluir credenciais, IP, URL, corpo de requisição ou mensagem de exceção em logs. */
-function igua_health_log(string $code, ?Throwable $error=null): void {
+function igua_health_log(string $code, ?Throwable $error=null, ?string $clientKind=null): void {
     if (!preg_match('/^[A-Z][A-Z0-9_]{1,39}$/D', $code)) return;
     $folder=IGUA_STORAGE.'/logs';
     if (!is_dir($folder) && !@mkdir($folder,0700,true) && !is_dir($folder)) return;
@@ -17,6 +17,7 @@ function igua_health_log(string $code, ?Throwable $error=null): void {
         $file=$error?basename($error->getFile()):'-';
         $line=$error?(int)$error->getLine():0;
         $kind=$error?basename(str_replace('\\','/',get_class($error))):'-';
+        if($error===null && $clientKind!==null && in_array($clientKind,['TypeError','ReferenceError','SyntaxError','RangeError','URIError','EvalError','Error','Other'],true)) $kind=$clientKind;
         $entry=date('c').' | '.$code.' | '.$kind.' | '.preg_replace('/[^a-zA-Z0-9._-]/','',$file).' | '.$line."\n";
         @file_put_contents($path,$entry,FILE_APPEND|LOCK_EX);
         @chmod($path,0600);

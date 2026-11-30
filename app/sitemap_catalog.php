@@ -65,7 +65,7 @@ function igua_sitemap_catalog(PDO $db,string $configured,int $limit=50000): arra
     }
     try {
         require_once __DIR__.'/apps_legal.php';
-        $legal=$db->query("SELECT a.slug AS app_slug,p.slug AS page_slug,p.title,r.created_at AS revised FROM legal_apps a JOIN legal_app_pages p ON p.app_id=a.id JOIN legal_app_revisions r ON r.id=p.published_revision_id AND r.page_id=p.id WHERE a.status='published' AND p.status='published' ORDER BY a.id,p.id LIMIT ".($limit+1));
+        $legal=$db->query("SELECT a.slug AS app_slug,p.slug AS page_slug,r.title,r.created_at AS revised FROM legal_apps a JOIN legal_app_pages p ON p.app_id=a.id JOIN legal_app_revisions r ON r.id=p.published_revision_id AND r.page_id=p.id WHERE a.status='published' AND p.status='published' ORDER BY a.id,p.id LIMIT ".($limit+1));
         while(($row=$legal->fetch(PDO::FETCH_ASSOC))!==false){
             $app=(string)$row['app_slug'];$page=(string)$row['page_slug'];
             if(!igua_app_slug_valid($app)||!igua_app_slug_valid($page))continue;

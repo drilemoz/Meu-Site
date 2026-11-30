@@ -1,3 +1,7 @@
+## 1.0.170 — Diagnósticos administrativos
+
+- Ajuda textual responsiva, ações sem sobreposição, correção da coluna de título do sitemap legal e categoria sanitizada de erros JavaScript. Schema inalterado.
+
 ## 1.0.169 — Transporte compacto
 
 - Partidas clicáveis com detalhes, contagem alinhada, destaque sem link redundante. Schema inalterado.
