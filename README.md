@@ -1,3 +1,8 @@
+## 1.0.172 — Correções de regressão CI
+
+- Contrato CSS de 21 módulos, inicialização defensiva da view Gemini, testes de diagnóstico e integrações atualizados e metadados sincronizados. Schema 39 preservado.
+- Integração MariaDB real pendente.
+
 ## 1.0.168 — Aparência pública (2026-11-30)
 
 - Temas claro, escuro e automático, preferência local do visitante e rodapé compacto. Administração e schema 39 preservados.

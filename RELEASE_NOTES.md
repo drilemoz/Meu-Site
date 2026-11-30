@@ -1,3 +1,8 @@
+## 1.0.172 — Correções de regressão CI
+
+- Contrato CSS de 21 módulos, inicialização defensiva da view Gemini, testes de diagnóstico e integrações atualizados e metadados sincronizados. Schema 39 preservado.
+- Integração MariaDB real pendente.
+
 ## 1.0.171 — Configuração Gemini
 
 - Teste de credenciais não salvas, consulta de modelos e alternativa para falhas temporárias.

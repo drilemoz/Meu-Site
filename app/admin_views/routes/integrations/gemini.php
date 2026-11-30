@@ -1,3 +1,4 @@
+<?php $geminiConfig = $geminiConfig ?? null; $geminiTest = $geminiTest ?? null; ?>
     <details class="int-service int-gemini-service" id="google-gemini">
       <summary><span class="int-service-icon igua-gemini-mark" aria-hidden="true">✦</span><span class="int-service-copy"><strong>Google Gemini</strong><small>Assistente editorial opcional</small></span><span class="int-state <?= $geminiConfig!==null && $geminiConfig['enabled']?'int-on':'int-off' ?>"><?= $geminiConfig===null?'Não configurado':($geminiConfig['enabled']?'Ativado':'Desativado') ?></span><span class="int-chevron" aria-hidden="true"></span></summary>
       <div class="int-service-body igua-gemini-config">

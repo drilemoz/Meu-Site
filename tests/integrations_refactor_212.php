@@ -2,9 +2,9 @@
 declare(strict_types=1);
 require_once __DIR__.'/support/integrations_source.php';
 
-// Baseline atualizado intencionalmente na 1.0.119 para a nova interface GA4.
+// Baseline atualizado intencionalmente na 1.0.172 após revisão da interface Gemini.
 // Preserva o contrato de nove componentes e detecta mudanças adicionais não revisadas.
-$original='2daf024dc2cee3d7ea41d599b8543bf1ebbc1357750cf317f6eb7e53025d175a';
+$original='0f31b9bb3b4bd6d990c574c697afd9ab395f33470475a35899852614f91e0a87';
 $assembled=igua_test_integrations_source();
 if (hash('sha256',$assembled)!==$original) {
     throw new RuntimeException('A divisão dos componentes alterou o template de Integrações.');

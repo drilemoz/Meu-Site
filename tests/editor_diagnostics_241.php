@@ -18,7 +18,7 @@ $admin=file_get_contents($root.'/public/admin.php');
 ck241(str_contains($admin,"'error_diagnostics'=>'manage_settings'"),'diagnóstico restrito');
 ck241(str_contains($admin,"'admin_error_event'=>'write'"),'endpoint restrito');
 ck241(str_contains($admin,'check_csrf();')&&str_contains($admin,"igua_error_diagnostics_client_code"),'POST validado');
-ck241(str_contains($admin,'igua_health_log($code)'),'logger privado');
+ck241(str_contains($admin,'igua_health_log($code,null,igua_error_diagnostics_client_kind($_POST[\'kind\']??null))'),'logger privado');
 ck241(is_file($root.'/app/admin_views/routes/error_diagnostics.php'),'tela privada presente');
 ck241(str_contains(file_get_contents($root.'/app/admin_views/layout.php'),'Diagnóstico de erros'),'item no menu Ferramentas');
 foreach(['MEDIA_TIMEOUT','MEDIA_HTTP','GEMINI_TIMEOUT','GEMINI_HTTP','JS_RUNTIME','JS_PROMISE'] as $valid)
