@@ -1,3 +1,8 @@
+## 1.0.165 — Redesign da página inicial (2026-11-30)
+
+- Destaque com imagem e texto separados, data e link editorial; cartões recentes e seções com proporções consistentes; ônibus com SVG e contagem preservada. Estilos restritos à home. Configurações, schema 39 e backup v13 mantidos.
+- Validação visual em produção pendente.
+
 ## 1.0.164 — Navegação pública compacta (2026-11-30)
 
 - Cabeçalho móvel compacto, busca expansível com sugestões existentes, menu lateral sobreposto e ícones SVG locais. Barra inferior com seleção destacada. Configurações editoriais, schema 39 e backup v13 preservados.

@@ -214,3 +214,47 @@ body[style*="--portal-accent"]{--blue:var(--portal-accent,#1260e6)}
 }
 .site-header .drawer-close{display:none}
 @media(max-width:760px){.site-header .main-nav.open .drawer-close{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 15px;border:0;background:#f3f6fa;color:var(--deep);border-radius:10px;font-weight:650}.drawer-close span{font-size:23px}}
+
+/* 1.0.165 — composição editorial exclusiva da home. */
+.portal-home .home-hero-single{margin-bottom:16px}
+.portal-home .home-hero-single .hero-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:auto;min-height:0;background:#fff;color:var(--deep);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 15px #173a790b;overflow:hidden}
+.portal-home .home-hero-single .hero-card:after{display:none}
+.portal-home .home-hero-single .hero-image{position:static;display:block;width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:cover;filter:none}
+.portal-home .home-hero-single .hero-overlay{position:static;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(16px,3vw,32px);min-width:0;gap:8px}
+.portal-home .home-hero-single .hero-overlay h1{color:var(--deep);font-size:clamp(22px,2.7vw,36px);line-height:1.16;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.portal-home .home-hero-single .hero-overlay p{color:var(--muted);font-size:14px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.portal-home .home-feature-date{font-size:12px;color:var(--muted)}
+.portal-home .home-feature-link{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:13px;font-weight:750;margin-top:5px}
+.portal-home a.hero-card:hover .home-feature-link{text-decoration:underline}
+.portal-home .home-hero-single .empty-hero{display:block}
+.portal-home .home-bus{background:#f5f8fd;border-color:var(--line);box-shadow:none;margin:14px 0 24px;padding:14px 16px}
+.portal-home .home-bus-heading h2{display:flex;align-items:center;gap:8px;letter-spacing:-.025em}
+.portal-home .home-bus-heading svg{width:21px;height:21px;flex:none;color:var(--blue)}
+.portal-home .home-bus-clock strong{font-variant-numeric:tabular-nums;color:var(--blue)}
+.portal-home .home-bus-remaining{background:#e8effa;border-radius:8px;padding:6px 8px;color:#17477f}
+.portal-home .home-recent-grid .news-card{min-width:0}
+.portal-home .home-recent-grid .thumb{aspect-ratio:4/3;height:auto;overflow:hidden}
+.portal-home .home-recent-grid .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.portal-home .section-heading h2{letter-spacing:-.035em}
+.portal-home .home-editorial-sections{gap:22px;margin-top:24px}
+.portal-home .home-editorial-sections .section-column{padding-top:16px;border-top:1px solid var(--line)}
+.portal-home .home-editorial-sections .section-lead>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:12px}
+.portal-home .home-editorial-sections .section-lead h3{line-height:1.3;letter-spacing:-.025em;margin:10px 0 6px}
+.portal-home .home-editorial-sections .section-lead p{margin-bottom:10px;line-height:1.5}
+.portal-home .home-all-news{margin:20px 0 0}
+.portal-home a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){
+.portal-home .home-hero-single .hero-card{grid-template-columns:minmax(0,1fr)}
+.portal-home .home-hero-single .hero-image{height:auto;aspect-ratio:16/9}
+.portal-home .home-hero-single .hero-overlay{padding:14px 15px 16px;gap:7px}
+.portal-home .home-hero-single .hero-overlay h1{font-size:clamp(20px,5.4vw,25px)}
+.portal-home .home-hero-single .hero-overlay p{font-size:13px}
+.portal-home .home-recent-grid{gap:0}
+.portal-home .home-recent-grid .news-card{grid-template-columns:minmax(78px,28%) minmax(0,1fr);gap:12px;padding:12px 0;align-items:start}
+.portal-home .home-recent-grid .news-card h3{font-size:14px;line-height:1.35;letter-spacing:-.02em;margin:2px 0 7px;overflow-wrap:anywhere}
+.portal-home .home-recent-grid .news-meta{font-size:11px}
+.portal-home .home-editorial-sections .section-lead h3{font-size:18px}
+.portal-home .home-editorial-sections .section-lead p{font-size:13px}
+.portal-home .home-bus{padding:12px;margin-bottom:20px}
+}
+@media(max-width:350px){.portal-home .home-bus-remaining{padding:4px;max-width:85px}.portal-home .home-bus-heading h2{font-size:15px}.portal-home .home-bus-heading svg{width:17px;height:17px}}
