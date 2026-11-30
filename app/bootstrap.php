@@ -24,6 +24,9 @@ if (PHP_SAPI!=='cli' && $iguaMaintenanceActive) {
 date_default_timezone_set('America/Sao_Paulo');
 if (session_status() !== PHP_SESSION_ACTIVE && PHP_SAPI !== 'cli') {
     $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_trans_sid', '0');
     session_name('iguanews_sid');
     session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax']);
     session_start();
@@ -79,8 +82,11 @@ function url(array $params = []): string {
 }
 function csrf_token(): string { return $_SESSION['csrf'] ??= bin2hex(random_bytes(32)); }
 function csrf_field(): string { return '<input type="hidden" name="csrf" value="'.h(csrf_token()).'">'; }
+function igua_csrf_valid(mixed $submitted, mixed $expected): bool {
+    return is_string($submitted) && is_string($expected) && $expected !== '' && hash_equals($expected, $submitted);
+}
 function check_csrf(): void {
-    if (!isset($_POST['csrf']) || !hash_equals(csrf_token(), (string)$_POST['csrf'])) {
+    if (!igua_csrf_valid($_POST['csrf'] ?? null, $_SESSION['csrf'] ?? null)) {
         if(function_exists('igua_security_event'))igua_security_event('csrf_rejected');
         http_response_code(419); exit('Sessão inválida. Recarregue a página e tente novamente.');
     }

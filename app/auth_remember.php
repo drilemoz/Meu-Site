@@ -87,8 +87,9 @@ function igua_remember_auto_login(PDO $db): bool {
     // Não prolongar a validade absoluta; a expiração do banco permanece intacta.
     if (!setcookie(IGUA_REMEMBER_COOKIE,$selector.':'.$newValidator,igua_remember_cookie_options($cookieExpires)))return false;
     unset($user['validator_hash'],$user['credential_hash'],$user['password_hash'],$user['expires_at']);
+    if (!session_regenerate_id(true)) {igua_remember_clear_cookie();return false;}
+    unset($_SESSION['csrf']);
     $_SESSION['admin']=$user;
-    session_regenerate_id(true);
     return true;
 }
 function igua_remember_logout(PDO $db): void {

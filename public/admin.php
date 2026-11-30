@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/../app/bootstrap.php';
+// Respostas administrativas, inclusive login e erros, não devem ser armazenadas.
+header('Cache-Control: private, no-store, max-age=0');
+header('Pragma: no-cache');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('Referrer-Policy: same-origin');
 require __DIR__.'/../app/backup.php';
 require __DIR__.'/../app/migration_package.php';
 require __DIR__.'/../app/editorial.php';
@@ -77,7 +83,8 @@ if ($action==='login') {
             elseif(!$result['user']){igua_security_event('login_failed');$errors[]='E-mail ou senha inválidos.';}
             else {
                 $u=$result['user'];
-                session_regenerate_id(true);
+                if (!session_regenerate_id(true)) throw new RuntimeException('Não foi possível renovar a sessão.');
+                unset($_SESSION['csrf']);
                 if (!empty($_POST['remember_me'])) {
                     try {
                         if (!igua_remember_issue(db(),$u)) flash('Acesso realizado. A opção Manter conectado exige HTTPS ou acesso local.', 'warning');

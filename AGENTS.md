@@ -1,3 +1,12 @@
+## 1.0.178 — Dashboard administrativo
+
+- Atalhos por permissão, pendências de rascunhos e agendamentos com filtros, indicadores consolidados e layout responsivo. Schema 39 preservado.
+
+## 1.0.176 — Segurança administrativa (primeira etapa)
+
+- Sessões em modo estrito, somente cookies; renovação obrigatória e rotação CSRF no login normal e persistente. Validação CSRF rejeita entradas não textuais. Cabeçalhos administrativos de privacidade, anti-cache e proteção contra enquadramento externo. Schema 39 preservado.
+- Auditoria parcial: testes reais de sessão HTTP, MariaDB e revisão integral de permissões ainda pendentes.
+
 ## 1.0.175 — Auditoria e acabamento
 
 - Contratos de regressão editorial alinhados à assistência Gemini e à ordem de leitura solicitada; contraste do transporte e ações da reportagem no tema escuro, foco visível e preferência de movimento reduzido. Schema 39 preservado.
