@@ -1,3 +1,8 @@
+## 1.0.164 — Navegação pública compacta (2026-11-30)
+
+- Cabeçalho móvel compacto, busca expansível com sugestões existentes, menu lateral sobreposto e ícones SVG locais. Barra inferior com seleção destacada. Configurações editoriais, schema 39 e backup v13 preservados.
+- Validação em produção pendente.
+
 ## 1.0.163 — Relatório de atualização (2026-11-26)
 
 - Exportação TXT administrativa na tela de atualizações, vistoria, diagnóstico ZIP e resultado GitHub; reúne versão, schema real/esperado, permissões, extensões, limites PHP, saúde da fila, histórico e tentativas da sessão. O navegador acrescenta o erro visível e oferece relatório parcial se o servidor não responder.

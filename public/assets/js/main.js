@@ -27,9 +27,18 @@
       menu.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-      toggle.textContent = open ? '✕' : '☰';
+      const shade = document.querySelector('.portal-menu-shade');
+      if (shade) shade.hidden = !open;
+      if (!toggle.querySelector('svg')) toggle.textContent = open ? '✕' : '☰';
     };
-    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    toggle.addEventListener('click', () => {
+      const open = !menu.classList.contains('open');
+      if (open) document.querySelector('.search-toggle[aria-expanded=true]')?.click();
+      setOpen(open);
+      if (open) menu.querySelector('.drawer-close')?.focus();
+    });
+    menu.querySelector('.drawer-close')?.addEventListener('click', () => { setOpen(false); toggle.focus(); });
+    window.matchMedia('(max-width:760px)').addEventListener('change', () => setOpen(false));
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.classList.contains('open')) {
         setOpen(false);
@@ -156,4 +165,29 @@
   document.querySelector('#adConsentAllow')?.addEventListener('click', () => { save('allow'); accept(); });
   document.querySelector('#adConsentDeny')?.addEventListener('click', () => { save('deny'); hide(); });
   document.querySelector('#adConsentChange')?.addEventListener('click', e => { e.preventDefault(); if (banner) banner.hidden = false; });
+})();
+
+// Pesquisa compacta: o formulário original continua disponível sem JavaScript.
+(() => {
+  const button = document.querySelector('.search-toggle');
+  const form = document.querySelector('#portalSearch');
+  if (!button || !form) return;
+  const header = button.closest('.site-header');
+  const field = form.querySelector('input[type=search]');
+  const setSearch = (open, focus = false) => {
+    header.classList.toggle('search-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Fechar pesquisa' : 'Abrir pesquisa');
+    if (focus) (open ? field : button).focus();
+  };
+  header.classList.add('compact-search-ready');
+  setSearch(Boolean(field.value));
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    if (open) document.querySelector('#menuToggle[aria-expanded=true]')?.click();
+    setSearch(open, true);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && !event.defaultPrevented && field.getAttribute('aria-expanded') !== 'true') setSearch(false, true);
+  });
 })();
