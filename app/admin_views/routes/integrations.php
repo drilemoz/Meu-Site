@@ -29,6 +29,8 @@ $searchStatus=$searchApiLast!==null?'API consultada':($dnsFound?'TXT detectado':
 $searchStatusClass=$searchApiLast!==null?'int-on':($dnsFound?'int-on':(($tokenOn||$dnsConfigured)?'int-ready':'int-off'));
 $integrationDiag=$integrationDiag??igua_int_diag_summary($cfg,$_SESSION??[],$ga4CredentialsReady,(bool)($adsenseConnected??false),$pageSpeedUrl);
 $integrationHistory=$integrationHistory??[];
+$integrationCounts=['success'=>0,'error'=>0,'untested'=>0];
+foreach($integrationDiag as $entry){$state=$entry['status']??'untested';if(isset($integrationCounts[$state]))$integrationCounts[$state]++;}
 
 ?>
 <div class="int-hub" id="integrations-hub">
@@ -48,6 +50,11 @@ $integrationHistory=$integrationHistory??[];
     <a href="#google-adsense"><span>AdSense</span><strong><?= $adOn?'ID cadastrado':'Sem ID' ?></strong></a>
     <a href="#google-search"><span>Search Console</span><strong><?=h($searchStatus)?></strong></a>
     <a href="#google-pagespeed"><span>PageSpeed</span><strong><?= ($pageSpeedMobile!==null?'Cel '.(int)$pageSpeedMobile['score']:'Cel —').' · '.($pageSpeedDesktop!==null?'PC '.(int)$pageSpeedDesktop['score']:'PC —') ?></strong></a>
+  </div>
+  <div class="int-status-summary" aria-label="Resultados das consultas nesta sessão">
+    <a href="#diagnostico"><strong><?= $integrationCounts['success'] ?></strong><span>Consultas concluídas</span></a>
+    <a href="#diagnostico"><strong><?= $integrationCounts['error'] ?></strong><span>Última consulta falhou</span></a>
+    <a href="#diagnostico"><strong><?= $integrationCounts['untested'] ?></strong><span>Não consultados</span></a>
   </div>
   <nav class="int-tabs" data-integrations-nav aria-label="Seções da Central de Integrações">
     <button type="button" class="is-active" aria-pressed="true" data-int-target="google"><span aria-hidden="true">◈</span> Google</button>

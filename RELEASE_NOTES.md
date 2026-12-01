@@ -1,3 +1,7 @@
+## 1.0.182 — Dashboard e integrações
+
+- Pendências fora da grade de atalhos, próximo ônibus no painel e resumo de consultas das integrações por sessão. Schema preservado.
+
 ## 1.0.181 — Assistente administrativo Gemini
 
 - Consultas manuais de pautas, diagnóstico e planejamento; limite por sessão e contador de sucessos. Sem alteração de schema.

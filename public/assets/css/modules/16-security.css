@@ -526,3 +526,5 @@
 .int-ga-api-info a{color:#845922}
 .int-ga .int-live-panel .btn:disabled,.int-ga .int-ga-report .btn:disabled{background:#edf1f6!important;color:#687d90!important;border:1px solid #d6dfe8!important;box-shadow:none!important;opacity:1!important;cursor:not-allowed!important}
 @media(max-width:400px){.int-ga .int-service-actions .btn,.int-ga .int-service-actions a{font-size:.76rem}.int-ga-api-inner{padding:0 9px 9px}.int-ga .int-live-panel{padding:10px}.int-ga .int-ga-report{padding:10px}}
+
+.int-status-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.int-status-summary a{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px;border:1px solid #dce8f3;border-radius:12px;background:#fff;color:#184c75;text-decoration:none}.int-status-summary strong{font-size:1.4rem}.int-status-summary span{font-size:.78rem;overflow-wrap:normal}.int-status-summary a:focus-visible{outline:2px solid #1765bd}@media(max-width:360px){.int-status-summary{grid-template-columns:1fr}}
