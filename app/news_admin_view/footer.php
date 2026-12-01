@@ -25,6 +25,11 @@
         <small>O horário deve estar no futuro. Verifique o fuso da hospedagem.</small>
       </div>
       <p class="muted tiny news-publish-help" id="news-publish-help">A escolha só é aplicada ao tocar no botão de finalizar. Rascunhos não aparecem no site.</p>
+      <details class="news-editor-checklist" open>
+        <summary>Checklist editorial <span id="news-checklist-count"></span></summary>
+        <p class="muted tiny">Verificação de preenchimento, não de veracidade. Avisos não impedem salvar.</p>
+        <ul id="news-checklist-items"></ul>
+      </details>
       <div class="news-review-card" aria-live="polite">
         <p class="news-review-eyebrow" id="news-review-category">Categoria</p>
         <h4 id="news-review-title">Título da reportagem</h4>

@@ -25,6 +25,17 @@
             <form method="post" action="/admin.php?action=integrations_gemini_remove" data-confirm="Remover a chave Gemini desta hospedagem?" class="igua-gemini-danger-form"><?=csrf_field() ?><input type="hidden" name="confirm_remove" value="1"><label for="int-gemini-remove-password">Senha administrativa<input type="password" id="int-gemini-remove-password" name="confirm_password" required autocomplete="current-password" placeholder="Digite sua senha para remover"></label><button type="submit" class="btn outline danger-link" data-confirm="Remover a chave Gemini da hospedagem?">Remover chave</button></form>
           </div>
         <?php endif; ?>
+        <details class="compact-help" id="gemini-admin-assistant"><summary>Assistente administrativo IA</summary>
+          <p class="muted">Consultas manuais com a configuração salva. Não envie senhas, chaves ou dados pessoais. Não pesquisa a internet nem executa alterações.</p>
+          <form class="int-form" data-gemini-assistant method="post" action="/admin.php?action=integrations_gemini_test"><?=csrf_field()?>
+            <input type="hidden" name="gemini_ajax" value="1"><input type="hidden" name="gemini_operation" value="assistant">
+            <label>Tarefa<select name="task"><option value="pautas">Sugestões de pautas</option><option value="diagnostico">Interpretar diagnóstico</option><option value="planejamento">Planejamento editorial</option></select></label>
+            <label>Contexto<textarea name="context" required maxlength="1500" rows="4"></textarea></label>
+            <button class="btn primary" type="submit" <?=($geminiConfig['enabled']??false)?'':'disabled'?>>Consultar assistente</button>
+            <p role="status" data-assistant-status>Consultas concluídas nesta sessão: <?=(int)($_SESSION['igua_gemini_admin_count']??0)?></p>
+            <pre data-assistant-answer style="white-space:pre-wrap;overflow-wrap:anywhere" hidden></pre>
+          </form>
+        </details>
         <p class="muted tiny">Teste real apenas sob seu comando. Pode consumir cota, sem expor chave ou conteúdo da resposta. Mensagens de erro aparecem no painel.</p>
       </div>
     </details>

@@ -176,3 +176,8 @@
 .updater-github-dialog .updater-release-notes{white-space:pre-wrap;max-height:230px;overflow:auto}
 @media(max-width:420px){.updater-actions-simple{gap:8px}.updater-actions-simple .btn{font-size:13px!important;min-height:46px}}
 @media(prefers-reduced-motion:reduce){.updater-github-spinner{animation:none}}
+
+.news-editor-checklist { margin: 1rem 0; padding: .75rem; border: 1px solid currentColor; border-radius: .65rem; }
+.news-editor-checklist summary { cursor: pointer; font-weight: 600; }
+.news-editor-checklist ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap: .4rem; }
+.news-editor-checklist li button { width: 100%; text-align: left; white-space: normal; }

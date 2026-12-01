@@ -65,7 +65,7 @@
      const r=await fetch('/admin.php?action=autosave_news',{method:'POST',body,credentials:'same-origin',headers:{'Accept':'application/json'}});
      if(!r.ok)throw Error('HTTP '+r.status);
      const result=await r.json();if(result.saved!==true)throw Error('Resposta inválida');
-     lastJson=value;status.textContent='Rascunho salvo automaticamente';
+     lastJson=value;status.textContent='Rascunho salvo automaticamente às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
    }catch(e){status.textContent='Sem conexão: tentaremos salvar de novo. Você também pode salvar manualmente.';}
    finally{saving=false;}
  }

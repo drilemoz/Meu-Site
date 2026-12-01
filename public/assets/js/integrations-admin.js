@@ -198,6 +198,11 @@
   const geminiTestRun=geminiTestDialog?.querySelector('[data-gemini-test-run]');
   const geminiDraft=(operation='test')=>{const data=new FormData(geminiTestForm);const form=hub.querySelector('#int-gemini-save-form');for(const name of ['gemini_key','gemini_model'])data.set(name,form.elements[name].value);data.set('gemini_operation',operation);return data;};
   hub.querySelector('[data-gemini-models]')?.addEventListener('click',async event=>{const button=event.currentTarget;const status=hub.querySelector('[data-gemini-model-status]');button.disabled=true;status.textContent='Consultando…';try{const response=await fetch(geminiTestForm.action,{method:'POST',credentials:'same-origin',body:geminiDraft('models')});const data=await response.json();if(!data.ok)throw new Error(data.message||'Consulta indisponível');const list=hub.querySelector('#gemini-model-options');list.replaceChildren(...data.models.map(model=>{const option=document.createElement('option');option.value=model;return option;}));status.textContent=data.models.length+' modelos encontrados. Selecione no campo de modelo.';}catch(e){status.textContent=e.message;}finally{button.disabled=false;}});
+  hub.querySelector('[data-gemini-assistant]')?.addEventListener('submit',async event=>{
+    event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type=submit]'),status=form.querySelector('[data-assistant-status]'),answer=form.querySelector('[data-assistant-answer]');
+    if(button.disabled)return;button.disabled=true;answer.hidden=true;answer.textContent='';status.textContent='Consultando…';
+    try{const response=await fetch(form.action,{method:'POST',credentials:'same-origin',body:new FormData(form)});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.message||'Consulta indisponível');answer.textContent=data.answer;answer.hidden=false;status.textContent='Consultas concluídas nesta sessão: '+data.count;}catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+  });
   let geminiTestBusy=false;
   let geminiTestOpener=null;
   if(geminiTestDialog && geminiTestForm && geminiTestResult && geminiTestRun && typeof geminiTestDialog.showModal==='function'){

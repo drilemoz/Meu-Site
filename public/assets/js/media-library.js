@@ -6,7 +6,7 @@
  const grid=$('.media-grid'),path=$('.media-path'),search=$('[data-media-search]'),upload=$('[data-media-upload]');
  const searchBox=$('[data-media-search-box]'),searchToggle=$('[data-media-search-toggle]'),uploadName=$('[data-media-upload-name]');
  const requests=window.IguaMediaState.createRequests(),uploads=window.IguaMediaState.createUploadQueue();
- const csrf=modal.dataset.csrf;let level=0,year='',month='',mode='cover',page=1,query='',trash=false;
+ const csrf=modal.dataset.csrf;let level=0,year='',month='',mode='cover',page=1,query='',trash=false,filter='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const months=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
  const notify=text=>{$('.media-status').textContent=text;};
@@ -34,18 +34,19 @@
   const ticket=requests.next();
   notify('Carregando…');
   try{
-   const params=new URLSearchParams({action:'media_list',page,year,month,q:query,trash:trash?'1':'0'});
+   const params=new URLSearchParams({action:'media_list',page,year,month,q:query,filter,trash:trash?'1':'0'});
    const data=await safeFetch('/admin.php?'+params,{signal:ticket.signal});
    if(!requests.isCurrent(ticket)||modal.hidden)return;
    path.textContent='Biblioteca'+(level>0?' / '+year:'')+(level>1?' / '+months[Number(month)]:'')+(trash?' / Lixeira':'');
    const back=$('[data-media-back]');back.disabled=level===0;
    let html='';
-   if(!query&&!trash&&level===0){const years=[...new Set(data.folders.map(x=>x.folder_year))];html=years.map(y=>`<button type="button" class="media-folder" data-year="${Number(y)}">📁 ${Number(y)}</button>`).join('');}
-   else if(!query&&!trash&&level===1){html=data.folders.filter(x=>String(x.folder_year)===String(year)).map(x=>`<button type="button" class="media-folder" data-month="${Number(x.folder_month)}">📁 ${months[Number(x.folder_month)]} <small>(${Number(x.total)})</small></button>`).join('');}
-   if(level===2||query||trash){html+=data.items.map(item=>`<article class="media-tile" data-id="${Number(item.id)}"><button type="button" data-${mode==='standalone'?'details':mode==='choose'?'select-cover':'select'}="${Number(item.id)}" title="${mode==='standalone'?'Ver detalhes':mode==='choose'?'Usar como capa':'Selecionar foto'}"><img loading="lazy" src="${esc(item.missing?'/assets/img/cidade.jpg':item.thumb)}" data-media-source="${esc(item.url)}" data-image-fallback="/assets/img/cidade.jpg" alt="${esc(item.alt_text||item.title)}"></button><small>${esc(item.title||item.original_name)}</small>${item.missing?'<span class="media-missing" role="status">Arquivo ausente</span>':''}<div class="media-tile-actions">${mode==='choose'?`<button type="button" data-select-gallery="${Number(item.id)}">+ Na matéria</button>`:''}<button type="button" data-details="${Number(item.id)}">Detalhes</button><button type="button" data-download="${Number(item.id)}">↓</button></div></article>`).join('');}
+   if(!filter&&!query&&!trash&&level===0){const years=[...new Set(data.folders.map(x=>x.folder_year))];html=years.map(y=>`<button type="button" class="media-folder" data-year="${Number(y)}">📁 ${Number(y)}</button>`).join('');}
+   else if(!filter&&!query&&!trash&&level===1){html=data.folders.filter(x=>String(x.folder_year)===String(year)).map(x=>`<button type="button" class="media-folder" data-month="${Number(x.folder_month)}">📁 ${months[Number(x.folder_month)]} <small>(${Number(x.total)})</small></button>`).join('');}
+   if(level===2||query||trash||filter){html+=data.items.map(item=>`<article class="media-tile" data-id="${Number(item.id)}"><button type="button" data-${mode==='standalone'?'details':mode==='choose'?'select-cover':'select'}="${Number(item.id)}" title="${mode==='standalone'?'Ver detalhes':mode==='choose'?'Usar como capa':'Selecionar foto'}"><img loading="lazy" src="${esc(item.missing?'/assets/img/cidade.jpg':item.thumb)}" data-media-source="${esc(item.url)}" data-image-fallback="/assets/img/cidade.jpg" alt="${esc(item.alt_text||item.title)}"></button><small>${esc(item.title||item.original_name)}</small>${item.missing?'<span class="media-missing" role="status">Arquivo ausente</span>':''}<div class="media-tile-actions">${mode==='choose'?`<button type="button" data-select-gallery="${Number(item.id)}">+ Na matéria</button>`:''}<button type="button" data-details="${Number(item.id)}">Detalhes</button><button type="button" data-download="${Number(item.id)}">↓</button></div></article>`).join('');}
    grid.innerHTML=html||'<p class="muted">Nenhuma imagem nesta pasta.</p>';
-   modal._items=data.items;
-   $('.media-paging').hidden=!(level===2||query||trash);
+   modal._items=data.items;page=data.page;
+   const summary=$('.media-storage-summary');if(summary)summary.textContent=`${data.total} imagens · ${(Number(data.bytes)/1048576).toLocaleString('pt-BR',{maximumFractionDigits:2})} MB catalogados (sem miniaturas)`;
+   $('.media-paging').hidden=!(level===2||query||trash||filter);
    $('.media-pages').textContent=`${data.page} de ${data.pages} · ${data.total} imagens`;
    $('[data-media-prev]').disabled=data.page<=1;$('[data-media-next]').disabled=data.page>=data.pages;
    notify('');
@@ -133,7 +134,7 @@
   uploadButton.disabled=false;upload.disabled=false;showPending();
   if(result.uploaded>0){
    // Mostra os arquivos já recebidos, mesmo quando o lote restante falha.
-   year=new Date().getFullYear().toString();month=String(new Date().getMonth()+1);level=2;trash=false;query='';search.value='';page=1;refreshSearchBox(false);
+   year=new Date().getFullYear().toString();month=String(new Date().getMonth()+1);level=2;trash=false;filter='';const select=$('[data-media-filter]');if(select)select.value='';query='';search.value='';page=1;refreshSearchBox(false);
    await load();
   }
   if(result.error){
@@ -153,7 +154,8 @@
  });
  search.addEventListener('input',()=>{requests.invalidate();refreshSearchBox(true);clearTimeout(search._t);search._t=setTimeout(()=>{query=search.value.trim();page=1;load();},300);});
  $('[data-media-prev]').onclick=()=>{page=Math.max(1,page-1);load();};$('[data-media-next]').onclick=()=>{page++;load();};
- $('[data-media-trash]').onclick=()=>{trash=!trash;query='';search.value='';page=1;refreshSearchBox(false);load();};
+ $('[data-media-filter]')?.addEventListener('change',e=>{clearTimeout(search._t);filter=e.target.value;trash=false;level=0;year='';month='';page=1;query=search.value.trim();$('.media-details').hidden=true;load();});
+ $('[data-media-trash]').onclick=()=>{clearTimeout(search._t);filter='';const select=$('[data-media-filter]');if(select)select.value='';level=0;year='';month='';trash=!trash;query='';search.value='';page=1;refreshSearchBox(false);load();};
  document.querySelector('#news-library-clear')?.addEventListener('click',()=>{const field=document.querySelector('#news-library-cover');if(field)field.value='';const el=document.querySelector('#news-library-selected');if(el)el.textContent='Nenhuma foto selecionada.';});
  if(embedded){mode='standalone';refreshSearchBox(false);load();}
 })();

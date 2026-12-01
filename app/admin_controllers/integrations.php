@@ -31,6 +31,17 @@ if(in_array($action,['integrations_gemini_save','integrations_gemini_remove','in
         $credentials=igua_gemini_read();
         $https=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off');
         if(PHP_SAPI!=='cli'&&!$https&&!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true))throw new RuntimeException('Use HTTPS para testar credenciais.');
+        if(($_POST['gemini_operation']??'')==='assistant'){
+            if(!$credentials || !$credentials['enabled'])throw new RuntimeException('Ative o Gemini antes de consultar o assistente.');
+            if(!is_string($_POST['task']??null)||!is_string($_POST['context']??null))throw new InvalidArgumentException('Dados inválidos.');
+            $prompt=igua_gemini_admin_prompt($_POST['task'],$_POST['context']);
+            if(time()-(int)($_SESSION['igua_gemini_admin_time']??0)<30)throw new RuntimeException('Aguarde 30 segundos entre consultas.');
+            $_SESSION['igua_gemini_admin_time']=time();
+            $answer=igua_gemini_send($credentials,$prompt,1000);
+            $_SESSION['igua_gemini_admin_count']=(int)($_SESSION['igua_gemini_admin_count']??0)+1;
+            header('Content-Type: application/json; charset=UTF-8');header('Cache-Control: private, no-store');header('X-Content-Type-Options: nosniff');
+            echo json_encode(['ok'=>true,'answer'=>$answer,'count'=>$_SESSION['igua_gemini_admin_count']],JSON_INVALID_UTF8_SUBSTITUTE|JSON_UNESCAPED_UNICODE);exit;
+        }
         $input=(string)($_POST['gemini_key']??'');
         $key=igua_gemini_key(trim($input)!==''?$input:($credentials['key']??''));
         $listing=($_POST['gemini_operation']??'')==='models';

@@ -206,15 +206,18 @@ function media_browse(PDO $db,array $params): array {
     $trash=($params['trash']??'')==='1';$search=trim((string)($params['q']??''));
     if(ulen($search)>100)$search=usub($search,0,100);
     $where=['deleted_at IS '.($trash?'NOT NULL':'NULL')];$args=[];
+    $filter=is_string($params['filter']??null)?$params['filter']:'';
+    if(!$trash && $filter==='duplicates')$where[]="(sha256 <> '' AND sha256 IN (SELECT d.sha256 FROM media_library d WHERE d.deleted_at IS NULL AND d.sha256 <> '' GROUP BY d.sha256 HAVING COUNT(*) > 1))";
+    if(!$trash && $filter==='metadata')$where[]="(TRIM(COALESCE(credit,''))='' OR TRIM(COALESCE(alt_text,''))='')";
     if($year){$where[]='folder_year=?';$args[]=$year;}
     if($month&&$year){$where[]='folder_month=?';$args[]=$month;}
     if($search!==''){$where[]='(original_name LIKE ? OR title LIKE ? OR caption LIKE ? OR credit LIKE ?)';$term='%'.str_replace(['%','_'],['\\%','\\_'],$search).'%';array_push($args,$term,$term,$term,$term);}
     $condition=implode(' AND ',$where);
-    $count=$db->prepare('SELECT COUNT(*) FROM media_library WHERE '.$condition);$count->execute($args);
-    $total=(int)$count->fetchColumn();$page=max(1,min(10000,(int)($params['page']??1)));$offset=($page-1)*48;
+    $count=$db->prepare('SELECT COUNT(*) AS total, COALESCE(SUM(bytes),0) AS bytes FROM media_library WHERE '.$condition);$count->execute($args);
+    $summary=$count->fetch(PDO::FETCH_ASSOC);$total=(int)$summary['total'];$page=max(1,min(10000,max(1,(int)ceil($total/48)),(int)($params['page']??1)));$offset=($page-1)*48;
     $stmt=$db->prepare('SELECT id,filename,title,caption,credit,alt_text,original_name,bytes,width,height,folder_year,folder_month,created_at,deleted_at FROM media_library WHERE '.$condition.' ORDER BY id DESC LIMIT 48 OFFSET '.$offset);
     $stmt->execute($args);$rows=$stmt->fetchAll();
     foreach($rows as &$item){$item['url']=media_url($item['filename']);$item['thumb']=media_thumb($item['filename']);$item['missing']=media_path((string)$item['filename'])===null;}unset($item);
     $folders=$db->query('SELECT folder_year,folder_month,COUNT(*) AS total FROM media_library WHERE deleted_at IS NULL GROUP BY folder_year,folder_month ORDER BY folder_year DESC,folder_month DESC')->fetchAll();
-    return ['items'=>$rows,'total'=>$total,'page'=>$page,'pages'=>max(1,(int)ceil($total/48)),'folders'=>$folders];
+    return ['items'=>$rows,'total'=>$total,'bytes'=>(int)$summary['bytes'],'page'=>$page,'pages'=>max(1,(int)ceil($total/48)),'folders'=>$folders];
 }

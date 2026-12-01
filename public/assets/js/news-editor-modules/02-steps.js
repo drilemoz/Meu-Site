@@ -13,6 +13,27 @@
    const files=[...form.querySelectorAll('input[type=file]')].reduce((n,input)=>n+input.files.length,0);
    const gallery=form.querySelectorAll('[name="library_gallery[]"]').length;
    document.querySelector('#news-review-counts').textContent=`${files} arquivo(s) local(is) selecionado(s) · ${gallery} foto(s) da biblioteca · SEO revisável na etapa anterior`;
+   const list=document.querySelector('#news-checklist-items');
+   if(list){
+     const cover=!!(get('library_cover')||form.querySelector('[name="image"]')?.files?.length||(document.querySelector('.news-cover-preview')&&get('remove_cover')!=='1'));
+     const checks=[
+       [get('title').trim().length>=5,'Título',0],
+       [[...get('summary').trim()].length>=20&&[...get('summary').trim()].length<=150,'Descrição entre 20 e 150 caracteres',1],
+       [!!body,'Texto da matéria',2],
+       [cover,'Capa selecionada',3],
+       [!!get('image_credit').trim(),'Crédito da capa',4],
+       [!!cat?.value,'Categoria principal',6],
+       [!!(Number(get('source_id'))>0||get('source_name').trim()||get('source_url').trim()),'Fonte informada',6],
+       [!!get('seo_description').trim(),'Descrição SEO',7]
+     ];
+     list.replaceChildren();
+     for(const [ok,label,step] of checks){
+       const li=document.createElement('li'),button=document.createElement('button');
+       button.type='button';button.className='btn outline small';button.textContent=(ok?'Preenchido: ':'Revisar: ')+label;
+       button.addEventListener('click',()=>changeTab(step,{scroll:true}));li.append(button);list.append(li);
+     }
+     document.querySelector('#news-checklist-count').textContent=`(${checks.filter(c=>c[0]).length}/${checks.length})`;
+   }
    // Escolha de publicação é persistida e nunca presume autorização.
    updatePublication();
  }

@@ -1,3 +1,15 @@
+## 1.0.181 — Assistente administrativo Gemini
+
+- Consultas manuais de pautas, diagnóstico e planejamento; limite por sessão e contador de sucessos. Sem alteração de schema.
+
+## 1.0.180 — Biblioteca de mídia
+
+- Filtros de duplicatas exatas por hash armazenado e metadados pendentes, total de bytes catalogados e paginação ajustada. Sem exclusão automática ou alteração de schema.
+
+## 1.0.179 — Central editorial
+
+- Checklist consultivo com atalhos para etapas e horário do último autosave. Schema 39 preservado.
+
 ## 1.0.178 — Dashboard administrativo
 
 - Atalhos por permissão, pendências de rascunhos e agendamentos com filtros, indicadores consolidados e layout responsivo. Schema 39 preservado.
