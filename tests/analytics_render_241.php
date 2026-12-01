@@ -29,6 +29,9 @@ foreach(['human','bot','suspect'] as $group){
     if(!str_contains($html,'csrf')||!str_contains($html,'analytics_settings'))throw new RuntimeException('Configuração sem CSRF');
     if(substr_count($html,'<details')!==substr_count($html,'</details>'))throw new RuntimeException('Ajudas não balanceadas');
     if(!str_contains($html,'group='.$group))throw new RuntimeException('Filtro de grupo perdido');
+    if(!str_contains($html,'visualizações totais no período')||!str_contains($html,'% do grupo')||!str_contains($html,'GA4: Não configurado'))throw new RuntimeException('Indicadores 183 ausentes');
+    $expected=['human'=>'16,7%','bot'=>'66,7%','suspect'=>'100,0%'][$group];
+    if(!str_contains($html,$expected))throw new RuntimeException('Participação incorreta');
     echo 'OK view '.$group.PHP_EOL;
 }
 echo 'Renderização completa de métricas 1.0.140 aprovada'.PHP_EOL;

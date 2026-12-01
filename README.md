@@ -1,3 +1,11 @@
+## 1.0.183 — Audiência e correção do workflow
+
+- Total de visualizações, participação das páginas mais acessadas no grupo selecionado e estado da configuração GA4. Documentação sincronizada; schema 39 preservado.
+
+## 1.0.182 — Dashboard e integrações
+
+- Pendências separadas, próximo ônibus e resumo das integrações.
+
 ## 1.0.181 — Assistente administrativo Gemini
 
 - Consultas manuais de pautas, diagnóstico e planejamento; limite por sessão e contador de sucessos. Sem alteração de schema.

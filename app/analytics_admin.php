@@ -16,7 +16,9 @@ function analytics_admin_view(PDO $db,int|string $days=30,string $group='human')
     $data=analytics_admin_data($db,$days,null,$group);
     $s=$data['summary'];$period=(string)$data['period'];$group=$data['group'];
     $humans=(int)($s['views']??0);$bots=(int)($s['bots']??0);$suspect=(int)($s['suspect']??0);
-    $pageviews=$humans+$bots+$suspect;$clicks=(int)($s['clicks']??0);
+    $pageviews=$humans+$bots+$suspect;
+    $groupTotal=['human'=>$humans,'bot'=>$bots,'suspect'=>$suspect][$group];
+    $gaConfigured=setting('ga4_enabled','0')==='1' && analytics_ga4_measurement_id(setting('ga4_measurement_id',''))!=='';$clicks=(int)($s['clicks']??0);
     $ratio=static fn(int $value):float=>$pageviews>0?round($value*100/$pageviews,1):0.0;
     $max=1;foreach($data['series'] as $d)$max=max($max,(int)$d['views'],(int)$d['bots'],(int)$d['suspect']);
     $types=['human'=>['Público provável','Visualizações sem indícios de automação'],
@@ -45,6 +47,7 @@ function analytics_admin_view(PDO $db,int|string $days=30,string $group='human')
     <?php endforeach;?>
     <div class="analytics-kpi"><span>Identificadores/dia · público provável</span><strong><?=number_format((int)($s['visitors_day']??0),0,',','.')?></strong><small>Não são pessoas únicas no período</small></div>
   </div>
+  <p class="analytics-total"><strong><?=number_format($pageviews,0,',','.')?></strong> visualizações totais no período (todos os grupos)</p>
   <div class="analytics-share" aria-label="Distribuição do tráfego por categoria">
     <div class="analytics-share-track" role="img" aria-label="<?=number_format($ratio($humans),1,',','.')?>% público provável, <?=number_format($ratio($bots),1,',','.')?>% bots e <?=number_format($ratio($suspect),1,',','.')?>% suspeitos">
       <span class="human" style="width:<?=$ratio($humans)?>%"></span><span class="robot" style="width:<?=$ratio($bots)?>%"></span><span class="suspect" style="width:<?=$ratio($suspect)?>%"></span>
@@ -79,17 +82,18 @@ function analytics_admin_view(PDO $db,int|string $days=30,string $group='human')
       $tables[]=[($group==='suspect'?'Indícios detectados':'Agentes declarados'),'robots'];
   }
   foreach($tables as [$heading,$key]):?>
-    <section class="panel analytics-table"><h2><?=h($heading)?></h2><div class="table-wrap"><table><thead><tr><th>Item</th><th class="analytics-number">Total</th></tr></thead><tbody>
+    <section class="panel analytics-table"><h2><?=h($heading)?></h2><div class="table-wrap"><table><thead><tr><th>Item</th><th class="analytics-number">Total</th><?php if($key==='pages'):?><th class="analytics-percent">% do grupo</th><?php endif;?></tr></thead><tbody>
     <?php
       $rows=$data[$key];
       if($key==='campaigns')$rows=array_values(array_filter($rows,static fn(array $r):bool=>(string)($r['label']??'')!==''));
-      if(!$rows):?><tr><td colspan="2" class="muted">Sem dados nesta categoria e período.</td></tr><?php endif;
-      foreach($rows as $entry):?><tr><td title="<?=h((string)$entry['label'])?>"><?=h($entry['label']?:'Não identificado')?></td><td class="analytics-number"><?=number_format((int)$entry['total'],0,',','.')?></td></tr><?php endforeach;?>
+      if(!$rows):?><tr><td colspan="<?=$key==='pages'?3:2?>" class="muted">Sem dados nesta categoria e período.</td></tr><?php endif;
+      foreach($rows as $entry):?><tr><td title="<?=h((string)$entry['label'])?>"><?=h($entry['label']?:'Não identificado')?></td><td class="analytics-number"><?=number_format((int)$entry['total'],0,',','.')?></td><?php if($key==='pages'):?><td class="analytics-percent"><?=$groupTotal>0?number_format(100*(int)$entry['total']/$groupTotal,1,',','.').'%':'—'?></td><?php endif;?></tr><?php endforeach;?>
     </tbody></table></div></section>
   <?php endforeach;?>
 </div>
 <section class="panel analytics-notes" id="analytics-integrations">
   <div class="panel-heading"><div class="compact-heading"><h2>Configurações</h2><details class="compact-help"><summary aria-label="Ajuda sobre métricas e Google Analytics">?</summary><div class="compact-help-content">As métricas locais ficam no banco do portal. O GA4 é configurado separadamente em Integrações e precisa do consentimento do visitante; os relatórios GA4 não são importados para este painel.</div></details></div></div>
+  <p class="muted tiny">GA4: <?=$gaConfigured?'Configurado (envio sujeito ao consentimento)':'Não configurado ou desativado'?>. Estado da configuração, não teste de conexão.</p>
   <form method="post" action="/admin.php?action=analytics_settings"><?=csrf_field()?>
     <label class="analytics-toggle"><input type="checkbox" name="enabled" value="1" <?=setting('analytics_enabled','1')==='1'?'checked':''?>> <span>Coletar métricas internas (retidas por 90 dias)</span></label>
     <div class="analytics-form-actions"><button class="btn primary" type="submit">Salvar preferência</button><a class="btn outline small" href="/admin.php?action=integrations#google-ga4">Gerenciar GA4 ↗</a></div>

@@ -1,3 +1,7 @@
+## 1.0.183 — Audiência e correção do workflow
+
+- Total de visualizações, participação das páginas mais acessadas no grupo selecionado e estado da configuração GA4. Documentação sincronizada; schema 39 preservado.
+
 ## 1.0.182 — Dashboard e integrações
 
 - Pendências fora da grade de atalhos, próximo ônibus no painel e resumo de consultas das integrações por sessão. Schema preservado.
