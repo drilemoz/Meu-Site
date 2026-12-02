@@ -1,3 +1,7 @@
+## 1.0.184 — Identidade institucional
+
+- Rodapé, login e instalador passam a exibir AL Sistemas e o site institucional, sem assinatura ou contatos pessoais. Schema preservado.
+
 ## 1.0.183 — Audiência e correção do workflow
 
 - Total de visualizações, participação das páginas mais acessadas no grupo selecionado e estado da configuração GA4. Documentação sincronizada; schema 39 preservado.

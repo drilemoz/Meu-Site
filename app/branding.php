@@ -1,11 +1,8 @@
 <?php
 declare(strict_types=1);
 /** Identidade editorial configurável. Os créditos de autoria são constantes do produto. */
-const IGUA_DEVELOPER_NAME = 'Adriedson Lemos';
-const IGUA_DEVELOPER_EMAIL = 'drilemoz@gmail.com';
-const IGUA_DEVELOPER_PHONE_LABEL = '(37) 9 9874-7642';
-const IGUA_DEVELOPER_PHONE_URI = '+5537998747642';
-const IGUA_DEVELOPER_WEBSITE = 'https://adriedsonlemos.vercel.app';
+const IGUA_DEVELOPER_NAME = 'AL Sistemas';
+const IGUA_DEVELOPER_WEBSITE = 'https://alsistemas.iguatama.online';
 
 /** Uma única validação para instalação e administração. */
 function igua_validate_brand_name(string $raw): string {
@@ -35,16 +32,15 @@ function igua_developer_footer(): void { ?>
 <div class="ig-footer-credit" aria-label="Informações do sistema e desenvolvedor">
   <span class="ig-footer-version">Versão <?= h(igua_brand_version()) ?></span>
   <span class="ig-footer-separator" aria-hidden="true">•</span>
-  <button type="button" class="ig-footer-developer" data-developer-contact aria-haspopup="dialog" aria-controls="igDeveloperDialog">Desenvolvido por <strong><?= h(IGUA_DEVELOPER_NAME) ?></strong></button>
+  <button type="button" class="ig-footer-developer" data-developer-contact aria-haspopup="dialog" aria-controls="igDeveloperDialog">Tecnologia: <strong><?= h(IGUA_DEVELOPER_NAME) ?></strong></button>
 </div>
 <dialog id="igDeveloperDialog" class="ig-developer-dialog" aria-labelledby="igDeveloperTitle" aria-describedby="igDeveloperDescription">
  <div class="ig-dialog-top"><span class="ig-dialog-icon" aria-hidden="true">✉</span><button type="button" class="ig-dialog-close" data-developer-close aria-label="Fechar janela">×</button></div>
- <h2 id="igDeveloperTitle">Contato do desenvolvedor</h2>
- <p id="igDeveloperDescription">Escolha como entrar em contato com <?= h(IGUA_DEVELOPER_NAME) ?>.</p>
+ <h2 id="igDeveloperTitle">Tecnologia do portal</h2>
+ <p id="igDeveloperDescription">Conheça a estrutura de desenvolvimento da <?= h(IGUA_DEVELOPER_NAME) ?>.</p>
  <div class="ig-dialog-links">
-  <a href="<?= h(IGUA_DEVELOPER_WEBSITE) ?>" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌂</span><span><strong>Meu site</strong><small>adriedsonlemos.vercel.app</small></span><span aria-hidden="true">↗</span></a>
-  <a href="mailto:<?= h(IGUA_DEVELOPER_EMAIL) ?>"><span aria-hidden="true">✉</span><span><strong>Enviar e-mail</strong><small><?= h(IGUA_DEVELOPER_EMAIL) ?></small></span><span aria-hidden="true">↗</span></a>
-  <a href="tel:<?= h(IGUA_DEVELOPER_PHONE_URI) ?>"><span aria-hidden="true">☎</span><span><strong>Ligar</strong><small><?= h(IGUA_DEVELOPER_PHONE_LABEL) ?></small></span><span aria-hidden="true">↗</span></a>
+  <a href="<?= h(IGUA_DEVELOPER_WEBSITE) ?>" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌂</span><span><strong>Site institucional</strong><small>alsistemas.iguatama.online</small></span><span aria-hidden="true">↗</span></a>
+
  </div>
 </dialog>
 <script src="/assets/js/developer-contact.js" defer></script>

@@ -5,11 +5,9 @@ require __DIR__.'/../app/bootstrap.php';
 function assert_brand(bool $condition,string $label):void {if(!$condition)throw new RuntimeException('Falhou: '.$label);echo "OK: $label\n";}
 assert_brand(igua_brand_name()==='Meu Site','fallback da identidade para novas instalações');
 assert_brand(igua_brand_version()===trim((string)file_get_contents(__DIR__.'/../VERSION')),'versão única do arquivo VERSION');
-assert_brand(IGUA_DEVELOPER_NAME==='Adriedson Lemos','crédito fixo');
-assert_brand(IGUA_DEVELOPER_EMAIL==='drilemoz@gmail.com','e-mail fixo');
-assert_brand(IGUA_DEVELOPER_PHONE_URI==='+5537998747642','telefone normalizado');
+assert_brand(IGUA_DEVELOPER_NAME==='AL Sistemas','crédito fixo');
 ob_start();igua_developer_footer();$html=ob_get_clean();
-foreach(['Versão '.trim((string)file_get_contents(__DIR__.'/../VERSION')),'Desenvolvido por','mailto:drilemoz@gmail.com','tel:+5537998747642','igDeveloperDialog'] as $s)assert_brand(str_contains($html,$s),'rodapé tem '.$s);
+foreach(['Versão '.trim((string)file_get_contents(__DIR__.'/../VERSION')),'Tecnologia:','alsistemas.iguatama.online','igDeveloperDialog'] as $s)assert_brand(str_contains($html,$s),'rodapé tem '.$s);
 foreach(['public/setup.php','public/admin.php','public/index.php'] as $file){$source=igua_refactor_page_source($file);assert_brand(str_contains($source,'igua_developer_footer()'),'rodapé incluído em '.$file);}
 $setup=file_get_contents(__DIR__.'/../public/setup.php');
 foreach(['name="site_name"','name="seo_default_description"','data-setup-identity','data-site-preview','csrf_field()'] as $s)assert_brand(str_contains($setup,$s),'formulário de instalação: '.$s);
