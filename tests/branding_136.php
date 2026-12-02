@@ -6,7 +6,9 @@ function assert_brand(bool $condition,string $label):void {if(!$condition)throw 
 assert_brand(igua_brand_name()==='Meu Site','fallback da identidade para novas instalações');
 assert_brand(igua_brand_version()===trim((string)file_get_contents(__DIR__.'/../VERSION')),'versão única do arquivo VERSION');
 assert_brand(IGUA_DEVELOPER_NAME==='AL Sistemas','crédito fixo');
+assert_brand(IGUA_DEVELOPER_WEBSITE==='https://alsistemas.iguatama.online','site institucional oficial');
 ob_start();igua_developer_footer();$html=ob_get_clean();
+assert_brand(!str_contains($html,'mailto:') && !str_contains($html,'tel:') && !str_contains($html,'adriedsonlemos.vercel.app'),'rodapé sem contatos pessoais antigos');
 foreach(['Versão '.trim((string)file_get_contents(__DIR__.'/../VERSION')),'Tecnologia:','alsistemas.iguatama.online','igDeveloperDialog'] as $s)assert_brand(str_contains($html,$s),'rodapé tem '.$s);
 foreach(['public/setup.php','public/admin.php','public/index.php'] as $file){$source=igua_refactor_page_source($file);assert_brand(str_contains($source,'igua_developer_footer()'),'rodapé incluído em '.$file);}
 $setup=file_get_contents(__DIR__.'/../public/setup.php');

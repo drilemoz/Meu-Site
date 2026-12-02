@@ -13,6 +13,6 @@ foreach(['indexnow_setup','indexnow_submit','bing_save','bing_test','bing_remove
 check208(str_contains($view,"$"."perPage=12"),'paginação reduzida');
 check208(str_contains($view,'data-sitemap-probe')&&str_contains($view,'data-sitemap-copy'),'ações URL preservadas');
 check208(str_contains($view,'csrf_field()'),'CSRF preservado');
-check208(str_contains($brand,"const IGUA_DEVELOPER_WEBSITE = 'https://adriedsonlemos.vercel.app';"),'link HTTPS oficial');
+check208(str_contains($brand,"const IGUA_DEVELOPER_WEBSITE = 'https://alsistemas.iguatama.online';"),'link HTTPS institucional oficial');
 check208(str_contains($brand,'rel="noopener noreferrer"'),'proteção da aba externa');
 echo "Sitemap 208: layout, diálogos, rotas, CSRF e contato verificados.\n";

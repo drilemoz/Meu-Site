@@ -1,3 +1,7 @@
+## 1.0.185 — Correção da regressão de identidade
+
+- Validação do link institucional e rodapé sem contatos pessoais; schema preservado.
+
 ## 1.0.183 — Audiência e correção do workflow
 
 - Total de visualizações, participação das páginas mais acessadas no grupo selecionado e estado da configuração GA4. Documentação sincronizada; schema 39 preservado.

@@ -1,3 +1,7 @@
+## 1.0.185 — Correção da regressão de identidade
+
+- Atualiza o teste Sitemap 208 para o endereço institucional da AL Sistemas e reforça a regressão do rodapé sem contatos pessoais. Schema preservado.
+
 ## 1.0.184 — Identidade institucional
 
 - Rodapé, login e instalador passam a exibir AL Sistemas e o site institucional, sem assinatura ou contatos pessoais. Schema preservado.
