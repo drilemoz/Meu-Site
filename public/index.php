@@ -110,6 +110,13 @@ if ($route==='noticia') {
     }
 } elseif ($route==='categoria') {
     foreach ($categories as $c) if ($c['slug']===($_GET['slug']??'')) { $category=$c;break; }
+    if (!$category && is_string($_GET['slug']??null) && in_array($_SERVER['REQUEST_METHOD']??'GET',['GET','HEAD'],true)) {
+        $aliases=json_decode(setting('portal_category_aliases',''),true);
+        if(is_array($aliases)&&array_key_exists($_GET['slug'],$aliases)){
+            $target=$aliases[$_GET['slug']];$live=false;foreach($categories as $c)if($c['slug']===$target){$live=true;break;}
+            header('Location: '.archive_link($live?'categoria':'buscar',1,'',$live?$target:'',archive_period_days($_GET['period']??'')),true,$live?301:302);exit;
+        }
+    }
     if (!$category) {$route='404';http_response_code(404);}
     elseif(setting('seo_pretty_urls','0')==='1' && str_starts_with((string)($_SERVER['REQUEST_URI']??''),'/index.php?')){header('Location: '.archive_link('categoria',archive_page_number($_GET['page']??1),'',(string)$category['slug'],archive_period_days($_GET['period']??'')),true,301);exit;}
 } elseif (!in_array($route,['inicio','buscar','onibus','privacidade','termos','anuncie','contato','sobre','app','enviar-noticia'],true)) {$route='404';http_response_code(404);}

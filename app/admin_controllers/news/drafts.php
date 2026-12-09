@@ -5,6 +5,11 @@
             if(strlen($payload)>230000)throw new RuntimeException('Rascunho muito grande.');
             $decoded=json_decode($payload,true,30,JSON_THROW_ON_ERROR);
             if(!is_array($decoded)||!isset($decoded['fields'],$decoded['blocks'])||!is_array($decoded['fields']))throw new RuntimeException('Rascunho inválido.');
+            if(setting('portal_category_migrations','')!==''){
+                $known=array_map('intval',$db->query('SELECT id FROM categories')->fetchAll(PDO::FETCH_COLUMN));
+                $fields=$decoded['fields'];$cid=(int)($fields['category_id']??0);
+                if(($cid&&!in_array($cid,$known,true))||array_diff(array_map('intval',(array)($fields['extra_categories[]']??[])),$known))throw new RuntimeException('Categorias alteradas. Reabra o editor para continuar.');
+            }
             if($articleId){$probe=$db->prepare('SELECT id,author_id,status FROM articles WHERE id=?');$probe->execute([$articleId]);$existing=$probe->fetch();if(!$existing||!can_edit_article($me,$existing))throw new RuntimeException('Sem permissão de edição.');}
             $db->prepare('INSERT INTO article_drafts(user_id,article_id,payload) VALUES (?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload),updated_at=NOW()')->execute([(int)$me['id'],$articleId,$payload]);
             header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');echo '{"saved":true}';exit;

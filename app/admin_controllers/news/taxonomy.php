@@ -1,6 +1,7 @@
 <?php
         if(in_array($action,['news_create_category','news_create_source','news_create_author'],true)){
             require_ability('manage_taxonomy',$me);
+            if($action==='news_create_category'&&setting('portal_category_migrations','')!=='')throw new RuntimeException('O portal utiliza seis categorias fixas. Escolha uma existente.');
             $name=trim((string)($_POST['name']??''));
             $maxLength=match($action){'news_create_category'=>75,'news_create_author'=>120,default=>160};
             if(ulen($name)<2||ulen($name)>$maxLength)throw new RuntimeException('Nome inválido.');
