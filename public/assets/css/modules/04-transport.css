@@ -82,3 +82,29 @@
 .bus-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.bus-detail-head h2{font-size:20px;margin:0}.bus-detail-head button{font-size:24px;min-width:44px;min-height:44px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .bus-detail-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 12px;font-size:14px}.bus-detail-fields dt{font-weight:650}.bus-detail-fields dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:360px){.portal-transport .bus-trip-row{gap:6px;padding:9px}.portal-transport .bus-trip-countdown{max-width:78px;font-size:11px}.portal-transport .bus-trip-info small{font-size:11px}}
+
+/* 1.0.189 — seletor de cidades com lista integrada, sem popup nativo no Android. */
+.portal-transport .bus-search-form{align-items:start}
+.portal-transport .bus-search-form>.bus-arrow,.portal-transport .bus-search-form>.btn{align-self:start;margin-top:24px}
+.portal-transport .bus-city-field{display:grid;gap:6px;min-width:0}
+.portal-transport .bus-city-field label{display:flex;align-items:baseline;gap:5px;color:var(--deep);font-size:12px;line-height:18px}
+.portal-transport .bus-city-field label small{font-weight:400;color:var(--muted);font-size:11px}
+.portal-transport .bus-city-control{display:flex;align-items:stretch;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--portal-surface,#fff)}
+.portal-transport .bus-city-control:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #095ef01a}
+.portal-transport .bus-city-control input[type=text]{flex:1;min-width:0;width:100%;height:48px;padding:0 12px;background:transparent;color:var(--deep);font-size:16px;font-weight:550;border:0;border-radius:10px;box-shadow:none;outline:none}
+.portal-transport .bus-city-control input[type=text]:focus-visible{outline:none;box-shadow:none}
+.portal-transport .bus-city-control input::placeholder{color:var(--muted);font-weight:400}
+.portal-transport .bus-city-toggle{width:46px;min-height:48px;flex:none;display:grid;place-items:center;border:0;border-left:1px solid var(--line);background:transparent;color:var(--blue);border-radius:0 10px 10px 0;padding:0}
+.portal-transport .bus-city-toggle svg{width:20px;height:20px}
+.portal-transport .bus-city-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.portal-transport .bus-city-panel[hidden],.portal-transport .bus-city-toggle[hidden]{display:none}
+.portal-transport .bus-city-panel{border:1px solid var(--line);border-radius:10px;background:var(--portal-surface,#fff);overflow:hidden;min-width:0}
+.portal-transport .bus-city-status{padding:8px 11px;font-size:11px;color:var(--muted);background:var(--portal-raised,var(--light));border-bottom:1px solid var(--line)}
+.portal-transport .bus-city-options{position:relative;max-height:224px;max-height:min(224px,32dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.portal-transport .bus-city-option{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:7px 11px;gap:1px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--deep);font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.portal-transport .bus-city-option:last-child{border-bottom:0}
+.portal-transport .bus-city-option small{font-size:11px;color:var(--muted)}
+.portal-transport .bus-city-option:is(:hover,.is-active,[aria-selected=true]){background:var(--portal-raised,#edf4ff);color:var(--blue)}
+.portal-transport .bus-city-option.is-active{box-shadow:inset 3px 0 var(--blue)}
+@media(max-width:950px){.portal-transport .bus-search-form>.btn{margin-top:0}}
+@media(max-width:650px){.portal-transport .bus-search-form{gap:7px}.portal-transport .bus-search-form>.bus-arrow{margin:0;font-size:17px}.portal-transport .bus-search-form>.btn{margin-top:4px}.portal-transport .bus-search-explain{margin-bottom:10px}.portal-transport .bus-help{margin-top:10px}}

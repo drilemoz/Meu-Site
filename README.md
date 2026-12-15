@@ -1,3 +1,7 @@
+## 1.0.189 — Seletor público de cidades
+
+- Lista própria de origem e destino, rolável e acessível por teclado, com cidades cadastradas preservadas durante consultas ao catálogo IBGE. Destino opcional, proteção contra respostas atrasadas, funcionamento local se a API falhar e datalist de contingência sem JavaScript. Ajustes de foco e temas. Schema 39 preservado.
+
 ## 1.0.188 — Migração definitiva do acervo
 
 - Consolida as etapas 1.0.186–1.0.188: diagnóstico, revisão por matéria, sugestões locais e Gemini opcional, backup protegido, transação, correção de rascunhos e revisões, seis categorias fixas e histórico. URLs individuais preservadas; aliases antigos homogêneos redirecionam para a nova categoria e mistos para a busca geral. Schema 39 e backup v13 preservados. Consulte docs/MIGRACAO_CATEGORIAS_188.md.

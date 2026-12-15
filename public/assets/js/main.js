@@ -77,28 +77,6 @@
     update();
     window.setInterval(update, 30000);
   }
-  document.querySelectorAll('[data-city-search]').forEach(field => {
-    const datalist = document.getElementById(field.getAttribute('list'));
-    if (!datalist) return;
-    let controller, timer;
-    field.addEventListener('input', () => {
-      clearTimeout(timer);
-      const q = field.value.trim(); if (q.length < 2) return;
-      timer = setTimeout(async () => {
-        controller?.abort(); controller = new AbortController();
-        try {
-          const resp = await fetch(`/api_cities.php?q=${encodeURIComponent(q)}`, { signal: controller.signal });
-          if (!resp.ok) return;
-          const cities = await resp.json(); if (!Array.isArray(cities)) return;
-          datalist.replaceChildren(...cities.map(({name, uf}) => {
-            const opt = document.createElement('option'); opt.value = name;
-            opt.label = uf ? `${name} · ${uf}` : name;
-            return opt;
-          }));
-        } catch (err) { if (err.name !== 'AbortError') console.debug('Catálogo de cidades indisponível'); }
-      }, 280);
-    });
-  });
   const editor = document.querySelector('#busStopsEditor');
   const add = document.querySelector('#busAddStop');
   if (!editor || !add) return;

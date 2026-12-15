@@ -39,8 +39,25 @@ function bus_public_page(PDO $db): void {
     <summary class="bus-search-toggle"><span class="bus-search-magnifier" aria-hidden="true">⌕</span><span class="bus-search-toggle-copy"><strong>Buscar ônibus</strong><small>Escolha a cidade de origem e o destino</small></span><span class="bus-search-chevron" aria-hidden="true">⌄</span></summary>
     <div class="bus-search-expanded"><p class="muted bus-search-explain">Para onde você vai? Consulte os horários das rotas cadastradas.</p>
     <form method="get" action="/index.php" class="bus-search-form"><input type="hidden" name="p" value="onibus">
-    <label>Saindo de <input type="search" name="origem" id="busOrigin" data-city-search="1" value="<?=h($origin)?>" autocomplete="off" list="bus-origin-list" maxlength="100" required placeholder="Digite uma cidade"><datalist id="bus-origin-list"><?php foreach($cities as $city):?><option value="<?=h($city)?>"></option><?php endforeach;?></datalist></label>
-    <span class="bus-arrow" aria-hidden="true">→</span><label>Destino <input type="search" name="destino" id="busDestination" data-city-search="1" value="<?=h($dest)?>" autocomplete="off" list="bus-dest-list" maxlength="100" placeholder="Digite, ex.: Uberlândia"><datalist id="bus-dest-list"><?php foreach($cities as $city):?><option value="<?=h($city)?>"></option><?php endforeach;?></datalist></label>
+    <div class="bus-city-field" data-bus-city>
+        <label for="busOrigin">Saindo de</label>
+        <div class="bus-city-control">
+            <input type="text" name="origem" id="busOrigin" value="<?=h($origin)?>" autocomplete="off" list="bus-origin-list" maxlength="100" required placeholder="Digite ou escolha a cidade">
+            <button type="button" class="bus-city-toggle" hidden aria-label="Mostrar cidades de origem" aria-controls="busOrigin-options" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <datalist id="bus-origin-list"><?php foreach($cities as $city):?><option value="<?=h($city)?>"></option><?php endforeach;?></datalist>
+        <div class="bus-city-panel" hidden><div class="bus-city-status" role="status"></div><div class="bus-city-options" id="busOrigin-options" role="listbox" aria-label="Cidades de origem"></div></div>
+    </div>
+    <span class="bus-arrow" aria-hidden="true">→</span>
+    <div class="bus-city-field" data-bus-city>
+        <label for="busDestination">Destino <small>(opcional)</small></label>
+        <div class="bus-city-control">
+            <input type="text" name="destino" id="busDestination" value="<?=h($dest)?>" autocomplete="off" list="bus-dest-list" maxlength="100" placeholder="Todos os destinos">
+            <button type="button" class="bus-city-toggle" hidden aria-label="Mostrar cidades de destino" aria-controls="busDestination-options" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <datalist id="bus-dest-list"><?php foreach($cities as $city):?><option value="<?=h($city)?>"></option><?php endforeach;?></datalist>
+        <div class="bus-city-panel" hidden><div class="bus-city-status" role="status"></div><div class="bus-city-options" id="busDestination-options" role="listbox" aria-label="Cidades de destino"></div></div>
+    </div>
     <button class="btn primary" type="submit">Consultar horários →</button></form>
     <p class="bus-help">Horários informados e aprovados pela equipe do <?= h(igua_brand_name()) ?>, sem monitoramento GPS. Confira o local exato de embarque em cada linha e confirme com a empresa.</p></div></details>
     <?php if($problem):?><div class="bus-notice">A consulta ainda precisa da migração do banco. Entre no painel para atualizar o módulo.</div>
