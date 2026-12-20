@@ -43,6 +43,13 @@
    const manualName=groups.get('source_name')?.[0]?.value||'';
    const manualUrl=groups.get('source_url')?.[0]?.value||'';
    if(manualOption){manualOption.hidden=!manualName&&!manualUrl;manualOption.textContent=(manualName||manualUrl||'Fonte anterior')+' (manual)';if(sourceSelect.value==='0'&&manualOption.hidden)sourceSelect.value='-1';}
+   const entry=groups.get('source_entry')?.[0];
+   if(entry&&!Object.hasOwn(data.fields,'source_entry')){
+     const option=sourceSelect?.selectedOptions?.[0];
+     entry.value=sourceSelect?.value==='-1'?'':Number(sourceSelect?.value)>0?(option?.dataset.url||option?.textContent||manualUrl||manualName):(manualUrl||manualName);
+   }
+   if(typeof updateSourcePreview==='function')updateSourcePreview();
+   if(typeof updateCoverVisibility==='function')updateCoverVisibility();
    if(Array.isArray(data.blocks))blocks=data.blocks;
    render();loadVisual();preview();categorySuggestion();updateCounters();updatePublication();if(typeof window!=='undefined')window.dispatchEvent(new Event('igua:seo-refresh'));
    status.textContent='Rascunho recuperado. Confira fotos, anexos e campos antes de publicar.';

@@ -9,5 +9,5 @@ foreach(['Uma frase comum.','- Um item da lista','<script>alert(1)</script>','Um
 check157(str_contains(news_text_format('## Título manual'),'<h2>Título manual</h2>'),'Markdown explícito');
 check157(news_auto_headings('Uma única linha sem contexto')==='Uma única linha sem contexto','Sem contexto não promove');
 $editor=file_get_contents(__DIR__.'/../app/news_admin_view/details.php');
-check157(str_contains($editor,'data-news-taxonomy="source"')&&!str_contains($editor,'Autor da notícia')&&str_contains($editor,'type="hidden" name="source_name"'),'Classificação compacta');
+check157(str_contains($editor,'name="source_entry"')&&!str_contains($editor,'Autor da notícia')&&str_contains($editor,'type="hidden" name="source_name"'),'Classificação compacta');
 echo "OK: intertítulos, limites, Markdown e classificação\n";

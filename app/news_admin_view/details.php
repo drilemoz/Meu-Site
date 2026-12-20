@@ -2,9 +2,22 @@
       <p class="news-question-tag">PASSO 7 · CLASSIFICAÇÃO</p>
       <h3>Categoria, fonte e links</h3><p class="muted">Escolha a editoria e a origem da informação.</p>
       <div class="news-taxonomy-main"><label>Categoria principal<select name="category_id" required><option value="">Selecione uma categoria</option><?php foreach($cats as $c): ?><option value="<?= (int)$c['id'] ?>" <?= selected((string)$row['category_id'],(string)$c['id']) ?>><?= h($c['name']) ?></option><?php endforeach; ?></select></label><?php if(role_allowed((string)$me['role'],'manage_taxonomy')&&setting('portal_category_migrations','')===''): ?><button type="button" class="btn outline small" data-news-taxonomy="category">+ Nova</button><?php endif; ?></div><div id="news-category-suggest" aria-live="polite"></div>
-      <?php $manualSource=trim((string)($row['source_name']??''));$manualUrl=trim((string)($row['source_url']??'')); ?>
-      <div class="news-taxonomy-main"><label>Fonte da notícia<select name="source_id"><option value="-1" <?= empty($row['source_id'])&&$manualSource===''&&$manualUrl===''?'selected':'' ?>>Sem fonte / Redação</option><option value="0" <?= empty($row['source_id'])&&($manualSource!==''||$manualUrl!=='')?'selected':'' ?> <?= $manualSource===''&&$manualUrl===''?'hidden':'' ?>><?= h($manualSource!==''?$manualSource:($manualUrl!==''?$manualUrl:'Fonte anterior')) ?> (manual)</option><?php foreach($sources as $s): ?><option value="<?= (int)$s['id'] ?>" <?= selected((string)($row['source_id']??''),(string)$s['id']) ?>><?= h($s['name']) ?></option><?php endforeach; ?></select></label><?php if(role_allowed((string)$me['role'],'manage_taxonomy')): ?><button type="button" class="btn outline small" data-news-taxonomy="source">+ Nova</button><?php endif; ?></div>
-      <input type="hidden" name="source_name" value="<?= h($manualSource) ?>"><input type="hidden" name="source_url" value="<?= h($manualUrl) ?>">
+      <?php
+        $manualSource=trim((string)($row['source_name']??''));$manualUrl=trim((string)($row['source_url']??''));
+        $brandSource=igua_brand_name();
+        $sourceEntry=$manualUrl!==''?$manualUrl:($manualSource===$brandSource?'':$manualSource);
+        foreach($sources as $source)if((int)$source['id']===(int)($row['source_id']??0)){
+            $sourceEntry=(string)(($source['url']??'')?:$source['name']);break;
+        }
+      ?>
+      <div class="news-source-field">
+        <label for="news-source-entry">Fonte da notícia (opcional)<input id="news-source-entry" name="source_entry" maxlength="600" value="<?=h($sourceEntry)?>" placeholder="Cole o link HTTPS ou digite o nome" autocomplete="off" aria-describedby="news-source-help" data-default-source="<?=h($brandSource)?>"></label>
+        <small id="news-source-help" class="muted">Se deixar vazio, a fonte será <?=h($brandSource)?>. Informe a fonte original quando usar informações externas.</small>
+        <p id="news-source-preview" class="muted tiny" aria-live="polite"></p>
+      </div>
+      <!-- Campos anteriores mantidos para recuperar rascunhos legados e preservar fontes cadastradas. -->
+      <select name="source_id" hidden aria-hidden="true" tabindex="-1"><option value="-1" <?=empty($row['source_id'])&&$sourceEntry===''?'selected':''?>>Redação</option><option value="0" <?=empty($row['source_id'])&&$sourceEntry!==''?'selected':''?>>Fonte manual</option><?php foreach($sources as $s):?><option value="<?=(int)$s['id']?>" data-url="<?=h($s['url']??'')?>" <?=selected((string)($row['source_id']??''),(string)$s['id'])?>><?=h($s['name'])?></option><?php endforeach;?></select>
+      <input type="hidden" name="source_name" value="<?=h($manualSource)?>"><input type="hidden" name="source_url" value="<?=h($manualUrl)?>">
       <label for="news-reference-links">Links de referência (opcional)<textarea id="news-reference-links" name="reference_links" rows="3" maxlength="21000" placeholder="https://exemplo.com/materia&#10;https://exemplo.com/documento" spellcheck="false" autocapitalize="off"><?= h($row['reference_links']??'') ?></textarea><small class="muted">Um endereço por linha, até 10. Aparecem no final da matéria e abrem em outra aba.</small></label>
       <input type="hidden" name="author_profile_id" value="<?= (int)($row['author_profile_id']??0) ?>">
       <details class="news-optional" <?= $extra?'open':'' ?>><summary>Categorias adicionais</summary><div class="form-grid">

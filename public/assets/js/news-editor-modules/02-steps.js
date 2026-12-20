@@ -1,5 +1,27 @@
  // Assistente de nove passos: texto e validação ficam no formulário original.
  const labels=['Título','Descrição','Matéria','Fotos','Créditos','Anexos','Classificação','SEO','Revisão'];
+ const sourceEntry=form.querySelector('[name=source_entry]');
+ function sourceInfo(){
+   const entry=sourceEntry?.value.trim()||'',brand=sourceEntry?.dataset.defaultSource||'Iguatama Online';
+   if(!entry)return {label:brand,valid:true};
+   const selected=form.querySelector('[name=source_id]')?.selectedOptions?.[0];
+   const priorUrl=form.querySelector('[name=source_url]')?.value.trim(),priorName=form.querySelector('[name=source_name]')?.value.trim();
+   const registered=Number(selected?.value)>0;
+   const savedUrl=registered?selected.dataset.url:priorUrl;
+   const savedName=registered?selected.textContent:priorName;
+   const knownName=entry===savedUrl?savedName:'';
+
+   if(/^[a-z][a-z0-9+.-]*:\/\//i.test(entry)){
+     try{const url=new URL(entry);if(url.protocol!=='https:'||!url.hostname)throw Error();return {label:knownName||url.hostname,valid:true};}catch(_){return {label:entry,valid:false};}
+   }
+   return {label:entry,valid:[...entry].length<=160};
+ }
+ function updateSourcePreview(){
+   if(!sourceEntry)return;
+   const info=sourceInfo();sourceEntry.setCustomValidity(info.valid?'':'Informe um nome de até 160 caracteres ou uma URL HTTPS válida.');
+   document.querySelector('#news-source-preview').textContent=info.valid?'Fonte: '+info.label:'Revise o nome ou o endereço HTTPS.';
+ }
+ sourceEntry?.addEventListener('input',updateSourcePreview);updateSourcePreview();
  const reviewTitle=document.querySelector('#news-review-title');
  function updateReview(){
    updateSource();syncInputs();
@@ -15,7 +37,7 @@
    document.querySelector('#news-review-counts').textContent=`${files} arquivo(s) local(is) selecionado(s) · ${gallery} foto(s) da biblioteca · SEO revisável na etapa anterior`;
    const list=document.querySelector('#news-checklist-items');
    if(list){
-     const cover=!!(get('library_cover')||form.querySelector('[name="image"]')?.files?.length||(document.querySelector('.news-cover-preview')&&get('remove_cover')!=='1'));
+     const cover=!!(get('library_cover')||form.querySelector('[name="image"]')?.files?.length||(form.dataset.hasCover==='1'&&get('remove_cover')!=='1'));
      const checks=[
        [get('title').trim().length>=5,'Título',0],
        [[...get('summary').trim()].length>=20&&[...get('summary').trim()].length<=150,'Descrição entre 20 e 150 caracteres',1],
@@ -23,17 +45,23 @@
        [cover,'Capa selecionada',3],
        [!!get('image_credit').trim(),'Crédito da capa',4],
        [!!cat?.value,'Categoria principal',6],
-       [!!(Number(get('source_id'))>0||get('source_name').trim()||get('source_url').trim()),'Fonte informada',6],
-       [!!get('seo_description').trim(),'Descrição SEO',7]
+       [sourceInfo().valid,'Fonte: '+sourceInfo().label,6],
+       [!!(get('seo_description').trim()||proposeSeoDescription()),'Descrição SEO',7]
      ];
      list.replaceChildren();
      for(const [ok,label,step] of checks){
        const li=document.createElement('li'),button=document.createElement('button');
-       button.type='button';button.className='btn outline small';button.textContent=(ok?'Preenchido: ':'Revisar: ')+label;
+       button.type='button';button.className='news-checklist-link';button.dataset.complete=ok?'1':'0';
+       const icon=document.createElement('span');icon.className='news-checklist-icon';icon.setAttribute('aria-hidden','true');icon.textContent=ok?'✓':'!';
+       const text=document.createElement('span');text.textContent=label;
+       button.setAttribute('aria-label',(ok?'Preenchido: ':'Revisar: ')+label);button.append(icon,text);
        button.addEventListener('click',()=>changeTab(step,{scroll:true}));li.append(button);list.append(li);
      }
-     document.querySelector('#news-checklist-count').textContent=`(${checks.filter(c=>c[0]).length}/${checks.length})`;
+     const done=checks.filter(c=>c[0]).length;
+     document.querySelector('#news-checklist-count').textContent=`${done}/${checks.length}`;
+     const meter=document.querySelector('#news-checklist-progress');if(meter)meter.value=done;
    }
+   const sourceReview=document.querySelector('#news-review-source');if(sourceReview)sourceReview.textContent='Fonte: '+sourceInfo().label;
    // Escolha de publicação é persistida e nunca presume autorização.
    updatePublication();
  }
@@ -54,11 +82,12 @@
      if(i===active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
    });
    document.querySelector('#news-step-progress').textContent=`Etapa ${active+1} de ${steps.length} · ${labels[active]}`;
+   const meter=document.querySelector('#news-step-meter');if(meter)meter.value=active+1;
    document.querySelector('#news-prev').hidden=active===0;
    document.querySelector('#news-next').hidden=active===steps.length-1;
    document.querySelector('#news-submit').hidden=active!==steps.length-1;
    if(active===steps.length-1)updateReview();
-   if(scroll){document.querySelector('.news-step-nav').scrollIntoView({block:'start',behavior:'auto'});stepNav.hidden=true;stepsToggle.setAttribute('aria-expanded','false');}
+   if(scroll){stepNav.hidden=true;stepsToggle.setAttribute('aria-expanded','false');document.querySelector('.news-editor-step.active')?.scrollIntoView({block:'start',behavior:'auto'});}
  }
  window.IguaNewsGoToStep=(index)=>changeTab(index,{scroll:true});
  function hasText(){updateSource();syncInputs();return !!(form.querySelector('[name=body]').value.trim()||blocks.some(b=>b.content.trim()));}
@@ -69,7 +98,7 @@
      changeTab(2);status.textContent='Escreva o texto da matéria antes de avançar.';
      const visual=document.querySelector('#news-visual-editor');visual?.focus();return false;
    }
-   if(index===6){const field=form.querySelector('[name=category_id]');if(!field.checkValidity()){changeTab(6);field.reportValidity();return false;}}
+   if(index===6){if(sourceEntry&&!sourceEntry.checkValidity()){changeTab(6);sourceEntry.reportValidity();return false;}const field=form.querySelector('[name=category_id]');if(!field.checkValidity()){changeTab(6);field.reportValidity();return false;}}
    return true;
  }
  function navigateTo(index){if(index>active){for(let i=active;i<index;i++)if(!canLeave(i))return;}changeTab(index,{scroll:true});}

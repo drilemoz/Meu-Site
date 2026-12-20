@@ -1,4 +1,6 @@
  form.addEventListener('submit',e=>{
+   // Enter em um campo não pode disparar publicação antes da revisão.
+   if(active!==steps.length-1){e.preventDefault();navigateTo(active+1);return;}
    updateSource();syncInputs();
    for(const i of [0,1,2,6])if(!canLeave(i)){e.preventDefault();return;}
    const choice=form.querySelector('#news-publication-choice')?.value;

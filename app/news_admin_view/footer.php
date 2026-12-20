@@ -28,6 +28,7 @@
       <details class="news-editor-checklist" open>
         <summary>Checklist editorial <span id="news-checklist-count"></span></summary>
         <p class="muted tiny">Verificação de preenchimento, não de veracidade. Avisos não impedem salvar.</p>
+        <progress id="news-checklist-progress" max="8" value="0" aria-label="Itens preenchidos"></progress>
         <ul id="news-checklist-items"></ul>
       </details>
       <div class="news-review-card" aria-live="polite">
@@ -40,7 +41,6 @@
       <input type="hidden" name="status" value="<?= h((string)($row['status']??'draft')) ?>">
       <p class="news-inline-help">Antes de publicar, confirme fatos, direitos de uso das imagens, fontes e créditos. A prévia SEO não garante a aparência final no Google.</p>
     </section>
-    <div class="news-editor-footer"><button type="button" class="btn outline" id="news-prev" hidden>← Voltar</button><small id="news-save-status" aria-live="polite">Alterações ainda não salvas</small><button type="button" class="btn outline" id="news-next">Continuar →</button></div>
   </form>
 </div>
 

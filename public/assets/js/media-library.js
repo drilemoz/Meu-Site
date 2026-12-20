@@ -76,7 +76,7 @@
   if(btn.dataset.details){showDetails(item);return;}
   const chosenMode=btn.hasAttribute('data-select-cover')?'cover':btn.hasAttribute('data-select-gallery')?'gallery':mode;
   if(chosenMode==='cover'){
-   const target=document.querySelector('[name=library_cover]');if(target){target.value=item.filename;
+   const target=document.querySelector('[name=library_cover]');if(target){const file=document.querySelector('#news-form [name=image]');if(file?.files?.length){notify('Remova o upload de capa antes de escolher outra.');return;}target.value=item.filename;const removed=document.querySelector('#news-remove-cover');if(removed)removed.value='0';target.dispatchEvent(new Event('change',{bubbles:true}));
     const cap=document.querySelector('[name=image_caption]'),credit=document.querySelector('[name=image_credit]');if(cap&&!cap.value)cap.value=item.caption;if(credit&&!credit.value)credit.value=item.credit;
     const status=document.querySelector('#news-library-selected');if(status)status.textContent='Capa escolhida: '+(item.title||item.filename);}
   }else if(chosenMode==='gallery'){

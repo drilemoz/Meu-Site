@@ -1,3 +1,7 @@
+## 1.0.190 — Editor de notícias compacto
+
+- Navegação superior fixa com progresso e autosave, checklist de revisão compacto, fonte livre por nome ou URL HTTPS com padrão editorial automático, preservação de fontes antigas e rascunhos, prévia SEO automática e remoção da capa somente quando selecionada. Schema 39 preservado.
+
 ## 1.0.189 — Seletor público de cidades
 
 - Lista própria de origem e destino, rolável e acessível por teclado, com cidades cadastradas preservadas durante consultas ao catálogo IBGE. Destino opcional, proteção contra respostas atrasadas, funcionamento local se a API falhar e datalist de contingência sem JavaScript. Ajustes de foco e temas. Schema 39 preservado.

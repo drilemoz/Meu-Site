@@ -36,6 +36,28 @@
  document.querySelector('#news-apply-template')?.addEventListener('click',()=>{syncInputs();let key=document.querySelector('#news-template').value;if(!templates[key])return;blocks.push(...templates[key].map(([kind,heading,content])=>({kind,heading,content,collapsed:kind==='section'})));render();});
  // Assistente de nove passos: texto e validação ficam no formulário original.
  const labels=['Título','Descrição','Matéria','Fotos','Créditos','Anexos','Classificação','SEO','Revisão'];
+ const sourceEntry=form.querySelector('[name=source_entry]');
+ function sourceInfo(){
+   const entry=sourceEntry?.value.trim()||'',brand=sourceEntry?.dataset.defaultSource||'Iguatama Online';
+   if(!entry)return {label:brand,valid:true};
+   const selected=form.querySelector('[name=source_id]')?.selectedOptions?.[0];
+   const priorUrl=form.querySelector('[name=source_url]')?.value.trim(),priorName=form.querySelector('[name=source_name]')?.value.trim();
+   const registered=Number(selected?.value)>0;
+   const savedUrl=registered?selected.dataset.url:priorUrl;
+   const savedName=registered?selected.textContent:priorName;
+   const knownName=entry===savedUrl?savedName:'';
+
+   if(/^[a-z][a-z0-9+.-]*:\/\//i.test(entry)){
+     try{const url=new URL(entry);if(url.protocol!=='https:'||!url.hostname)throw Error();return {label:knownName||url.hostname,valid:true};}catch(_){return {label:entry,valid:false};}
+   }
+   return {label:entry,valid:[...entry].length<=160};
+ }
+ function updateSourcePreview(){
+   if(!sourceEntry)return;
+   const info=sourceInfo();sourceEntry.setCustomValidity(info.valid?'':'Informe um nome de até 160 caracteres ou uma URL HTTPS válida.');
+   document.querySelector('#news-source-preview').textContent=info.valid?'Fonte: '+info.label:'Revise o nome ou o endereço HTTPS.';
+ }
+ sourceEntry?.addEventListener('input',updateSourcePreview);updateSourcePreview();
  const reviewTitle=document.querySelector('#news-review-title');
  function updateReview(){
    updateSource();syncInputs();
@@ -51,7 +73,7 @@
    document.querySelector('#news-review-counts').textContent=`${files} arquivo(s) local(is) selecionado(s) · ${gallery} foto(s) da biblioteca · SEO revisável na etapa anterior`;
    const list=document.querySelector('#news-checklist-items');
    if(list){
-     const cover=!!(get('library_cover')||form.querySelector('[name="image"]')?.files?.length||(document.querySelector('.news-cover-preview')&&get('remove_cover')!=='1'));
+     const cover=!!(get('library_cover')||form.querySelector('[name="image"]')?.files?.length||(form.dataset.hasCover==='1'&&get('remove_cover')!=='1'));
      const checks=[
        [get('title').trim().length>=5,'Título',0],
        [[...get('summary').trim()].length>=20&&[...get('summary').trim()].length<=150,'Descrição entre 20 e 150 caracteres',1],
@@ -59,17 +81,23 @@
        [cover,'Capa selecionada',3],
        [!!get('image_credit').trim(),'Crédito da capa',4],
        [!!cat?.value,'Categoria principal',6],
-       [!!(Number(get('source_id'))>0||get('source_name').trim()||get('source_url').trim()),'Fonte informada',6],
-       [!!get('seo_description').trim(),'Descrição SEO',7]
+       [sourceInfo().valid,'Fonte: '+sourceInfo().label,6],
+       [!!(get('seo_description').trim()||proposeSeoDescription()),'Descrição SEO',7]
      ];
      list.replaceChildren();
      for(const [ok,label,step] of checks){
        const li=document.createElement('li'),button=document.createElement('button');
-       button.type='button';button.className='btn outline small';button.textContent=(ok?'Preenchido: ':'Revisar: ')+label;
+       button.type='button';button.className='news-checklist-link';button.dataset.complete=ok?'1':'0';
+       const icon=document.createElement('span');icon.className='news-checklist-icon';icon.setAttribute('aria-hidden','true');icon.textContent=ok?'✓':'!';
+       const text=document.createElement('span');text.textContent=label;
+       button.setAttribute('aria-label',(ok?'Preenchido: ':'Revisar: ')+label);button.append(icon,text);
        button.addEventListener('click',()=>changeTab(step,{scroll:true}));li.append(button);list.append(li);
      }
-     document.querySelector('#news-checklist-count').textContent=`(${checks.filter(c=>c[0]).length}/${checks.length})`;
+     const done=checks.filter(c=>c[0]).length;
+     document.querySelector('#news-checklist-count').textContent=`${done}/${checks.length}`;
+     const meter=document.querySelector('#news-checklist-progress');if(meter)meter.value=done;
    }
+   const sourceReview=document.querySelector('#news-review-source');if(sourceReview)sourceReview.textContent='Fonte: '+sourceInfo().label;
    // Escolha de publicação é persistida e nunca presume autorização.
    updatePublication();
  }
@@ -90,11 +118,12 @@
      if(i===active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
    });
    document.querySelector('#news-step-progress').textContent=`Etapa ${active+1} de ${steps.length} · ${labels[active]}`;
+   const meter=document.querySelector('#news-step-meter');if(meter)meter.value=active+1;
    document.querySelector('#news-prev').hidden=active===0;
    document.querySelector('#news-next').hidden=active===steps.length-1;
    document.querySelector('#news-submit').hidden=active!==steps.length-1;
    if(active===steps.length-1)updateReview();
-   if(scroll){document.querySelector('.news-step-nav').scrollIntoView({block:'start',behavior:'auto'});stepNav.hidden=true;stepsToggle.setAttribute('aria-expanded','false');}
+   if(scroll){stepNav.hidden=true;stepsToggle.setAttribute('aria-expanded','false');document.querySelector('.news-editor-step.active')?.scrollIntoView({block:'start',behavior:'auto'});}
  }
  window.IguaNewsGoToStep=(index)=>changeTab(index,{scroll:true});
  function hasText(){updateSource();syncInputs();return !!(form.querySelector('[name=body]').value.trim()||blocks.some(b=>b.content.trim()));}
@@ -105,7 +134,7 @@
      changeTab(2);status.textContent='Escreva o texto da matéria antes de avançar.';
      const visual=document.querySelector('#news-visual-editor');visual?.focus();return false;
    }
-   if(index===6){const field=form.querySelector('[name=category_id]');if(!field.checkValidity()){changeTab(6);field.reportValidity();return false;}}
+   if(index===6){if(sourceEntry&&!sourceEntry.checkValidity()){changeTab(6);sourceEntry.reportValidity();return false;}const field=form.querySelector('[name=category_id]');if(!field.checkValidity()){changeTab(6);field.reportValidity();return false;}}
    return true;
  }
  function navigateTo(index){if(index>active){for(let i=active;i<index;i++)if(!canLeave(i))return;}changeTab(index,{scroll:true});}
@@ -195,6 +224,18 @@
  }));
  document.querySelector('#news-library-clear')?.addEventListener('click',()=>{picked.value='';form.querySelector('#news-remove-cover').value='1';form.querySelector('[name=image]').value='';pickedStatus.textContent='Capa removida. Se a opção automática estiver ativa, a primeira foto da galeria poderá virar capa.';});
  form.querySelector('[name=image]')?.addEventListener('change',()=>{if(form.querySelector('[name=image]').files.length){picked.value='';form.querySelector('#news-remove-cover').value='0';pickedStatus.textContent='Upload novo selecionado; escolha de capa da biblioteca desfeita.';}});
+
+ function updateCoverVisibility(){
+   const clear=document.querySelector('#news-library-clear'),removed=form.querySelector('#news-remove-cover').value==='1';
+   const file=form.querySelector('[name=image]'),has=!!(picked.value||file.files.length||(!removed&&form.dataset.hasCover==='1'));
+   if(clear)clear.hidden=!has;
+   const original=document.querySelector('.news-cover-preview');if(original)original.hidden=removed||!!picked.value||!!file.files.length;
+ }
+ picked.addEventListener('change',updateCoverVisibility);
+ form.querySelector('[name=image]')?.addEventListener('change',updateCoverVisibility);
+ document.querySelector('#news-library-clear')?.addEventListener('click',updateCoverVisibility);
+ document.querySelectorAll('[data-library-cover]').forEach(button=>button.addEventListener('click',updateCoverVisibility));
+ updateCoverVisibility();
  // Caso um campo obrigatório de outra etapa esteja vazio, mostrar a etapa correta.
  form.addEventListener('invalid', e=>{const step=e.target.closest('[data-step]');const i=steps.indexOf(step);if(i>=0)changeTab(i,{scroll:true});const advanced=e.target.closest('details');if(advanced)advanced.open=true;},true);
  tabs.forEach((b,i)=>b.addEventListener('click',()=>navigateTo(i)));
@@ -214,7 +255,7 @@
      const first=sentences.map(clean).find(s=>[...s].length<=155&&[...s].length>=35);
      proposed=first||clean(title);
    }
-   if([...proposed].length>320)proposed=''; // exige revisão manual, nunca uma frase truncada.
+   if([...proposed].length>155)proposed=''; // exige revisão manual, nunca uma frase truncada.
    return proposed;
  }
  window.IguaNewsSEOProposal=proposeSeoDescription;
@@ -235,7 +276,7 @@
    const span=document.createElement('span');span.textContent='Sugestão local: '+match[0]+' · ';parent.appendChild(span);
    const button=document.createElement('button');button.type='button';button.textContent='Usar categoria';button.className='news-category-apply';button.addEventListener('click',()=>{category.value=opt.value;parent.textContent='Categoria sugerida aplicada. Confirme antes de publicar.';});parent.appendChild(button);
  }
- function preview(){const t=form.querySelector('[name=seo_title]').value||form.querySelector('[name=title]').value;const d=form.querySelector('[name=seo_description]').value||form.querySelector('[name=summary]').value;document.querySelector('#news-preview-title').textContent=t||'Título da notícia';document.querySelector('#news-preview-desc').textContent=d||'Descrição resumida';document.querySelector('#news-meta-count').textContent=[...form.querySelector('[name=seo_description]').value].length+'/160 recomendado';}
+ function preview(){const t=form.querySelector('[name=seo_title]').value||form.querySelector('[name=title]').value;const d=form.querySelector('[name=seo_description]').value||proposeSeoDescription();document.querySelector('#news-preview-title').textContent=t||'Título da notícia';document.querySelector('#news-preview-desc').textContent=d||'Descrição resumida';document.querySelector('#news-meta-count').textContent=[...form.querySelector('[name=seo_description]').value].length+'/160 recomendado';}
  // A manchete não altera automaticamente o endereço de uma notícia já salva.
  const slugInput=form.querySelector('[name=url_slug]'),slugPreview=document.querySelector('#news-url-preview');
  const makeSlug=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,120).replace(/-+$/,'')||'noticia';
@@ -360,6 +401,13 @@
    const manualName=groups.get('source_name')?.[0]?.value||'';
    const manualUrl=groups.get('source_url')?.[0]?.value||'';
    if(manualOption){manualOption.hidden=!manualName&&!manualUrl;manualOption.textContent=(manualName||manualUrl||'Fonte anterior')+' (manual)';if(sourceSelect.value==='0'&&manualOption.hidden)sourceSelect.value='-1';}
+   const entry=groups.get('source_entry')?.[0];
+   if(entry&&!Object.hasOwn(data.fields,'source_entry')){
+     const option=sourceSelect?.selectedOptions?.[0];
+     entry.value=sourceSelect?.value==='-1'?'':Number(sourceSelect?.value)>0?(option?.dataset.url||option?.textContent||manualUrl||manualName):(manualUrl||manualName);
+   }
+   if(typeof updateSourcePreview==='function')updateSourcePreview();
+   if(typeof updateCoverVisibility==='function')updateCoverVisibility();
    if(Array.isArray(data.blocks))blocks=data.blocks;
    render();loadVisual();preview();categorySuggestion();updateCounters();updatePublication();if(typeof window!=='undefined')window.dispatchEvent(new Event('igua:seo-refresh'));
    status.textContent='Rascunho recuperado. Confira fotos, anexos e campos antes de publicar.';
@@ -388,6 +436,8 @@
  }
  let saveTimer=setInterval(autosave,18000);window.addEventListener('beforeunload',()=>clearInterval(saveTimer));
  form.addEventListener('submit',e=>{
+   // Enter em um campo não pode disparar publicação antes da revisão.
+   if(active!==steps.length-1){e.preventDefault();navigateTo(active+1);return;}
    updateSource();syncInputs();
    for(const i of [0,1,2,6])if(!canLeave(i)){e.preventDefault();return;}
    const choice=form.querySelector('#news-publication-choice')?.value;

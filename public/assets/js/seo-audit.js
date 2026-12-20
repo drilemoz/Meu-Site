@@ -28,7 +28,8 @@
  if(!form||!panel)return;
  const field=name=>form.querySelector(`[name="${name}"]`);
  const norm=str=>String(str||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,120).replace(/-+$/,'')||'noticia';
- const snapshot=()=>({slug:field('url_slug').value,title:field('seo_title').value,description:field('seo_description').value});
+ const effectiveDescription=()=>field('seo_description').value.trim()||window.IguaNewsSEOProposal?.()||'';
+ const snapshot=()=>({slug:field('url_slug').value,title:field('seo_title').value,description:effectiveDescription()});
  const dispatch=el=>{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
  const apply=changes=>{
    const fields={slug:'url_slug',title:'seo_title',description:'seo_description'};
@@ -84,7 +85,7 @@
    const files=field('image')?.files;
    const hasCover=(form.dataset.hasCover==='1' && field('remove_cover')?.value!=='1')||(files&&files.length>0)||!!field('library_cover')?.value;
    const audit=seoAudit({title:field('title')?.value,seo_title:field('seo_title')?.value,summary:field('summary')?.value,
-     seo_description:field('seo_description')?.value,slug,body:field('body')?.value,
+     seo_description:effectiveDescription(),slug,body:field('body')?.value,
      has_blocks:blocks.some(b=>String(b.content||'').trim()),image:hasCover,
      image_caption:field('image_caption')?.value||'',cover_alt:(files&&files.length)||field('library_cover')?.value?'':(form.dataset.coverAlt||'')});
    document.querySelector('#news-seo-score').textContent=`${audit.score}/100`;

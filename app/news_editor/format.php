@@ -19,6 +19,29 @@ function news_seo_description(string $title,string $summary,string $body): strin
     return ulen($safeTitle)<=155?$safeTitle:'';
 }
 
+/** Fonte livre do editor: preserva atribuição anterior se a entrada não mudou. */
+function news_article_source(?string $entry,string $name,string $url,int $id,array $registered,string $brand): array {
+    $name=trim($name);$url=trim($url);
+    if($id>0){$name=trim((string)($registered['name']??''));$url=trim((string)($registered['url']??''));}
+    if($entry!==null){
+        $entry=trim($entry);
+        if($entry===''){return [$brand,'',0];}
+        $same=$entry===($url!==''?$url:$name);
+        if(!$same){
+            $id=0;$url='';$name=$entry;
+            if(preg_match('~^[a-z][a-z0-9+.-]*://~i',$entry)){
+                if(!str_starts_with($entry,'https://')||!filter_var($entry,FILTER_VALIDATE_URL))throw new RuntimeException('Cole uma URL HTTPS válida para a fonte.');
+                $url=$entry;$name=(string)parse_url($entry,PHP_URL_HOST);
+            }
+        }elseif($name===''&&$url!==''){$name=(string)parse_url($url,PHP_URL_HOST);}
+    }
+    if($name===''&&$url==='')$name=$brand;
+    if($name===''&&$url!=='')$name=(string)parse_url($url,PHP_URL_HOST);
+    if(ulen($name)>160||ulen($url)>600)throw new RuntimeException('Fonte acima do limite (nome: 160; link: 600 caracteres).');
+    if($url!==''&&(!filter_var($url,FILTER_VALIDATE_URL)||!str_starts_with($url,'https://')))throw new RuntimeException('A fonte deve ser uma URL HTTPS válida.');
+    return [$name,$url,$id];
+}
+
 function news_inline_format(string $text): string {
     $escaped=h($text);
     $escaped=preg_replace('/\*\*([^*\n]{1,400})\*\*/u','<strong>$1</strong>',$escaped)??$escaped;

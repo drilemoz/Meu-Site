@@ -10,8 +10,8 @@ $root=dirname(__DIR__);
 $main=(string)file_get_contents($root.'/app/admin_controllers/news.php');
 $reconstituted=igua_test_news_controller_source();
 // A 1.0.154 adiciona a ação de autor ao fragmento existente de taxonomia.
-news213(hash('sha256',$reconstituted)==='4e3daee53935209ba29e02819736d22d80bb1d7de12baa29e2a8caae1b2016ca',
-    'recomposição byte a byte do controlador editorial com proteção de categorias 1.0.188');
+news213(hash('sha256',$reconstituted)==='1743eea34d6d3d64476d356dfbd9e97abb0dc3f41f5fbca11f67ea8dc36caa9e',
+    'recomposição byte a byte do controlador editorial com fonte automática 1.0.190');
 news213(substr_count($main,"require __DIR__.'/news/")===5 && !str_contains($main,'$_GET') && !str_contains($main,'$_POST'),
     'entrada contém somente includes fixos, sem caminhos ou ações controladas pelo usuário');
 $files=['taxonomy','gemini','drafts','save','lifecycle'];

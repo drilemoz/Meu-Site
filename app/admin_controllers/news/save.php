@@ -18,7 +18,7 @@
             $profile=(int)($_POST['author_profile_id']??0);$sourceId=(int)($_POST['source_id']??0);
             $withoutSource=$sourceId===-1;if($withoutSource)$sourceId=0;
             if($profile){$st=$db->prepare('SELECT id FROM author_profiles WHERE id=?');$st->execute([$profile]);if(!$st->fetchColumn())throw new RuntimeException('Autor editorial inválido.');}
-            if($sourceId){$st=$db->prepare('SELECT name,url FROM editorial_sources WHERE id=?');$st->execute([$sourceId]);$src=$st->fetch();if(!$src)throw new RuntimeException('Fonte inválida.');}
+            $src=[];if($sourceId){$st=$db->prepare('SELECT name,url FROM editorial_sources WHERE id=?');$st->execute([$sourceId]);$src=$st->fetch();if(!$src)throw new RuntimeException('Fonte inválida.');}
             if (ulen($title)<5 || ulen($title)>220 || ulen($summary)>480 || ulen($body)<10) throw new RuntimeException('Confira título (5–220), resumo (até 480) e texto (mínimo 10 caracteres).');
             $check=$db->prepare('SELECT id FROM categories WHERE id=?');$check->execute([$cat]);if (!$check->fetch()) throw new RuntimeException('Categoria inválida.');
             $old=null;if ($id) {$s=$db->prepare('SELECT * FROM articles WHERE id=?');$s->execute([$id]);$old=$s->fetch();if(!$old) throw new RuntimeException('Notícia inexistente.'); if(!can_edit_article($me,$old))throw new RuntimeException('Você só pode editar seus próprios rascunhos.');}
@@ -45,7 +45,8 @@
             $sourceName=trim((string)($_POST['source_name']??''));
             $sourceUrl=trim((string)($_POST['source_url']??''));
             if($withoutSource){$sourceName='';$sourceUrl='';}
-            if(!empty($src) && $sourceId){$sourceName=$src['name'];$sourceUrl=$src['url'];}
+            $sourceEntry=array_key_exists('source_entry',$_POST)?(string)$_POST['source_entry']:null;
+            [$sourceName,$sourceUrl,$sourceId]=news_article_source($sourceEntry,$sourceName,$sourceUrl,$sourceId,$src?:[],igua_brand_name());
             $seoTitle=clean_seo_text((string)($_POST['seo_title']??''),220);
             $seoDesc=clean_seo_text((string)($_POST['seo_description']??''),320);
             if($seoDesc==='')$seoDesc=news_seo_description($title,$summary,$body);

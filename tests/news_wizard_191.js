@@ -20,7 +20,7 @@ assert(blocks.includes('$existing?\'open\':\'hidden\''),'novas notícias não ex
 assert(media.includes('class="news-upload-actions"')&&media.includes('name="photo_zip"'),'foto, galeria e ZIP têm botões dedicados');
 assert(details.includes('id="news-seo-dialog"')&&details.includes('id="news-seo-progress"'),'SEO compacto com detalhes em diálogo');
 assert(seo.includes('dialog.showModal()')&&seo.includes('dialog.close()'),'diálogo centralizado funcional');
-assert(details.includes('data-news-taxonomy="category"')&&details.includes('data-news-taxonomy="source"'),'cadastros em modal no wizard');
+assert(details.includes('data-news-taxonomy="category"')&&details.includes('name="source_entry"'),'categoria em modal e fonte em campo livre');
 assert(js.includes("'news_create_category'")&&js.includes("'news_create_source'"),'criação integrada por AJAX');
 assert(css.includes('.news-wizard-page .news-media-actions{display:grid;grid-template-columns:minmax(0,1.4fr)'));
 assert(css.includes('@media(max-width:420px){.news-wizard-page .news-media-actions{grid-template-columns:1fr}'));

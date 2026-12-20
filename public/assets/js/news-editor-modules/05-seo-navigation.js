@@ -17,7 +17,7 @@
      const first=sentences.map(clean).find(s=>[...s].length<=155&&[...s].length>=35);
      proposed=first||clean(title);
    }
-   if([...proposed].length>320)proposed=''; // exige revisão manual, nunca uma frase truncada.
+   if([...proposed].length>155)proposed=''; // exige revisão manual, nunca uma frase truncada.
    return proposed;
  }
  window.IguaNewsSEOProposal=proposeSeoDescription;
@@ -38,7 +38,7 @@
    const span=document.createElement('span');span.textContent='Sugestão local: '+match[0]+' · ';parent.appendChild(span);
    const button=document.createElement('button');button.type='button';button.textContent='Usar categoria';button.className='news-category-apply';button.addEventListener('click',()=>{category.value=opt.value;parent.textContent='Categoria sugerida aplicada. Confirme antes de publicar.';});parent.appendChild(button);
  }
- function preview(){const t=form.querySelector('[name=seo_title]').value||form.querySelector('[name=title]').value;const d=form.querySelector('[name=seo_description]').value||form.querySelector('[name=summary]').value;document.querySelector('#news-preview-title').textContent=t||'Título da notícia';document.querySelector('#news-preview-desc').textContent=d||'Descrição resumida';document.querySelector('#news-meta-count').textContent=[...form.querySelector('[name=seo_description]').value].length+'/160 recomendado';}
+ function preview(){const t=form.querySelector('[name=seo_title]').value||form.querySelector('[name=title]').value;const d=form.querySelector('[name=seo_description]').value||proposeSeoDescription();document.querySelector('#news-preview-title').textContent=t||'Título da notícia';document.querySelector('#news-preview-desc').textContent=d||'Descrição resumida';document.querySelector('#news-meta-count').textContent=[...form.querySelector('[name=seo_description]').value].length+'/160 recomendado';}
  // A manchete não altera automaticamente o endereço de uma notícia já salva.
  const slugInput=form.querySelector('[name=url_slug]'),slugPreview=document.querySelector('#news-url-preview');
  const makeSlug=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,120).replace(/-+$/,'')||'noticia';
