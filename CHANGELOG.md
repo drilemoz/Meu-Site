@@ -1,3 +1,7 @@
+## 1.0.195 — Correção do teste de composição das rotas
+
+- Corrige a falha do CI em tests/refactor_144.php (contagem rígida de 21 componentes administrativos versus 23 após integração do acervo). Valida nominalmente cada componente privado obrigatório e as entradas da galeria. A expansão futura não falhará apenas por adicionar rotas. O pipeline identifica cada teste PHP no log e passa a executar as verificações Python da integração e do pacote fonte sem acervo. Sem mudança do schema ou do conteúdo histórico.
+
 ## 1.0.194 — Pacote de código compatível com GitHub Manager
 
 - Corrige a rejeição HTTP 422 no envio de blob do ZIP histórico de 60 MB. O gerador de fonte exclui obrigatoriamente o acervo privado e todos os dados de runtime de storage, exceto marcadores .gitkeep. Impõe limite conservador de 10 MiB por entrada de código para evitar novos pacotes enormes. O acervo original continua instalável em Páginas, separado do fonte, com verificação SHA-256. Nenhuma alteração de schema.

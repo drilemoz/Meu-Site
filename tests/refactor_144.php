@@ -53,8 +53,25 @@ ref144_assert(str_contains($admin,'require_admin();') && str_contains($admin,'ch
 ref144_assert(str_contains($public,"require __DIR__.'/../app/public_views/layout.php';") &&
     str_contains($public,"article_slug_redirects") && str_contains($public,',true,301)'), 'entrada pública preserva roteamento e redirecionamentos');
 ref144_assert(!is_dir($root.'/public/admin_views')&&!is_dir($root.'/public/public_views'), 'templates não foram publicados no DocumentRoot');
-ref144_assert(count(glob($root.'/app/admin_views/routes/*.php')?:[])===21 &&
-    count(glob($root.'/app/public_views/routes/*.php')?:[])===11, '32 componentes de rota privados disponíveis');
+// A expansão do painel não torna as rotas anteriores inválidas. Verificar cada
+// componente necessário, inclusive o acervo, sem impor uma quantidade fixa.
+$requiredRoutes=[
+    'admin'=>['ads_dashboard','articles','authors','backup_restore','backups','categories',
+        'csf_card','csf_gallery','dashboard','dns_diagnostic','editor','error_diagnostics',
+        'files','integrations','legal_apps','maintenance','server_info','settings',
+        'sitemap','sources','story_submissions','updates','users'],
+    'public'=>['about','article','bus','category','contact','home','legal_app','privacy','search','send_story','terms'],
+];
+foreach($requiredRoutes as $area=>$names){
+    foreach($names as $name){
+        $file=$root.'/app/'.$area.'_views/routes/'.$name.'.php';
+        ref144_assert(is_file($file)&&is_readable($file)&&filesize($file)>0,
+            'componente obrigatório privado: '.$area.'/'.$name);
+    }
+}
+ref144_assert(str_contains(ref144_source('app/admin_views/pages.php'), "require __DIR__.'/routes/csf_gallery.php';") &&
+    str_contains(ref144_source('app/admin_views/routes/legal_apps.php'), "require __DIR__.'/csf_card.php';"),
+    'galeria e cartão histórico possuem entradas privadas no painel');
 $login=ref144_source('app/admin_views/login.php');
 $health=ref144_source('app/admin_views/health.php');
 ref144_assert(str_starts_with($login,"<?php\n") && str_starts_with($health,"<?php\ndeclare(strict_types=1);\n"), 'templates de login e saúde isolados');

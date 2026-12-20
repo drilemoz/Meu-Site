@@ -52,7 +52,7 @@ jobs:
         run: |
           set -e
           find app public tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
-          for file in tests/*.php; do php "$file" > /dev/null; done
+          for file in tests/*.php; do echo "::group::$file"; php "$file"; echo "::endgroup::"; done
       - name: Regressao JavaScript e CSS
         run: |
           set -e
@@ -63,6 +63,11 @@ jobs:
           python3 tools/build_css.py --check
           python3 tools/build_news_editor.py --check
           python3 tests/vps_installer_242.py
+          python3 tests/csf_191.py
+          python3 tests/csf_gallery_192.py
+          python3 tests/csf_portability_193.py
+          python3 tests/source_package_194.py
+          python3 tests/routes_195.py
           bash -n deploy/aws/install.sh
           python3 tools/audit_project.py
       - name: Upload segmentado em PHP 2M/8M (15 MiB)
