@@ -12,6 +12,9 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 ZIP_TEST_FIXTURES={'tests/fixtures/backup133_duplicate_names.zip'}
+CSF_ARCHIVE='storage/caminho-do-sao-francisco.zip'
+# Limite conservador do formato fonte, não um limite declarado pela API do GitHub.
+MAX_SOURCE_FILE_BYTES=10*1024*1024
 ROOT_FILES={'.gitignore','AGENTS.md','README.md','CHANGELOG.md','RELEASE_NOTES.md',
             'VERSION','composer.json','composer.lock','github-manager.json','app_identity.json'}
 TOOLS={'build_css.py','build_news_editor.py','build_update_package.py',
@@ -25,6 +28,7 @@ def allowed(p:Path)->bool:
     rel=p.relative_to(ROOT).as_posix(); parts=rel.split('/')
     # ZIP de teste com duplicatas reais, explicitamente permitido por nome.
     # Nunca incluir backups ou outros ZIPs que surgirem em tests/.
+    if rel==CSF_ARCHIVE:return False
     if rel in ZIP_TEST_FIXTURES:return True
     if p.suffix.lower() in DISALLOWED_SUFFIXES:return False
     if rel in ROOT_FILES:return True
@@ -51,8 +55,13 @@ def validate(files:list[Path])->None:
     assert not any(n.endswith(('gradlew','build.gradle.kts','settings.gradle.kts')) for n in names)
     if not ZIP_TEST_FIXTURES.issubset(set(names)):
         raise ValueError('Fixture obrigatório de ZIP com duplicatas não empacotado')
+    if any(n.startswith('storage/') and not n.endswith('/.gitkeep') for n in names):
+        raise ValueError('Dados privados de storage não podem sair em pacote de código')
     if any(n.endswith('.zip') and n not in ZIP_TEST_FIXTURES for n in names):
         raise ValueError('ZIP não permitido incluído no fonte')
+    for p in files:
+        if p.stat().st_size>MAX_SOURCE_FILE_BYTES:
+            raise ValueError('Arquivo grande demais para o pacote de código: '+p.relative_to(ROOT).as_posix())
     version=(ROOT/'VERSION').read_text().strip()
     if not re.fullmatch(r'\d+\.\d+\.\d+',version):raise ValueError('VERSION inválida')
     for name in ('github-manager.json','app_identity.json'):
@@ -65,6 +74,7 @@ def validate(files:list[Path])->None:
 
 def main():
     cli=argparse.ArgumentParser();cli.add_argument('--output',required=True,type=Path)
+    cli.add_argument('--without-csf',action='store_true',help='Compatibilidade: o ZIP privado nunca é incluído')
     opts=cli.parse_args();out=opts.output.resolve()
     if out.is_relative_to(ROOT.resolve()):raise ValueError('Saída deve ficar fora do projeto')
     files=sorted((p for p in ROOT.rglob('*') if allowed(p)),key=lambda p:p.relative_to(ROOT).as_posix())
@@ -75,5 +85,7 @@ def main():
     with ZipFile(out) as z:
         assert z.testzip() is None
         assert len(z.namelist())==len(set(z.namelist()))
+        assert CSF_ARCHIVE not in z.namelist()
+        assert all(i.file_size<=MAX_SOURCE_FILE_BYTES for i in z.infolist())
     print(f'Fonte limpo: {len(files)} arquivos, {out.stat().st_size} bytes')
 if __name__=='__main__':main()

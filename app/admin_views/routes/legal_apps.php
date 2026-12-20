@@ -3,6 +3,7 @@
 if($action==='legal_apps'):
     $apps=$db->query("SELECT a.*, (SELECT COUNT(*) FROM legal_app_pages p WHERE p.app_id=a.id) AS total_pages FROM legal_apps a ORDER BY a.updated_at DESC,a.id DESC")->fetchAll();
 ?>
+<?php require __DIR__.'/csf_card.php'; ?>
 <section class="panel legal-admin">
   <div class="legal-admin-head"><div><h2>Aplicativos cadastrados</h2><p class="muted">Apresentação, privacidade e termos por aplicativo.</p></div><a class="btn primary" href="<?=h(admin_link('legal_app_info'))?>">+ Novo aplicativo</a></div>
   <?php if(!$apps): ?><p class="muted">Nenhum aplicativo cadastrado.</p><?php endif; ?>

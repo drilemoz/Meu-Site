@@ -1,3 +1,19 @@
+## 1.0.194 — Pacote de código compatível com GitHub Manager
+
+- Corrige a rejeição HTTP 422 no envio de blob do ZIP histórico de 60 MB. O gerador de fonte exclui obrigatoriamente o acervo privado e todos os dados de runtime de storage, exceto marcadores .gitkeep. Impõe limite conservador de 10 MiB por entrada de código para evitar novos pacotes enormes. O acervo original continua instalável em Páginas, separado do fonte, com verificação SHA-256. Nenhuma alteração de schema.
+
+## 1.0.193 — Backup independente do acervo histórico
+
+- Em Páginas, exportação privada do ZIP original verificado e do JSON de revisões (até 2 MiB), inclusive com acervo desativado. Reinstalação do ZIP pelo mecanismo existente e recuperação transacional das revisões ausentes, sem substituir registros existentes nem publicar conteúdo. Vinculação à edição exata por SHA-256; nenhum dado de notícias, usuários ou configurações gerais incluído. Schema 39 preservado.
+
+## 1.0.192 — Galeria histórica integrada
+
+- Galeria privada no painel Páginas: 116 fotografias, pesquisa, filtro por tema e autorização, paginação de 12 registros e layout responsivo com identidade administrativa do portal. Ficha de cada fotografia com consulta ao original, complementos editoriais e registro documental de direitos; os dados originais permanecem imutáveis. Desativar preserva as revisões; excluir remove o ZIP local e suas revisões. Não publica conteúdo. Schema 39 preservado.
+
+## 1.0.191 — Caminho do São Francisco em Páginas
+
+- Acervo opcional, privado e independente: 125 páginas HTML e 116 fotos tratadas. Visualização autenticada por arquivo, desativação, exclusão e reinstalação do ZIP original verificado. Sem publicação automática, sem alteração de schema. Consulte docs/CAMINHO_SAO_FRANCISCO.md.
+
 ## 1.0.190 — Editor de notícias compacto
 
 - Navegação superior fixa com progresso e autosave, checklist de revisão compacto, fonte livre por nome ou URL HTTPS com padrão editorial automático, preservação de fontes antigas e rascunhos, prévia SEO automática e remoção da capa somente quando selecionada. Schema 39 preservado.

@@ -28,3 +28,7 @@
 
 # Credenciais, cache e estado privado do atualizador
 /storage/updater/
+
+# Acervo privado: nunca enviar ao repositório ou release público.
+/storage/caminho-do-sao-francisco.zip
+/storage/.csf-*.tmp

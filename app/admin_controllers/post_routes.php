@@ -4,6 +4,7 @@ declare(strict_types=1);
 function igua_admin_post_module(string $action): ?string {
     static $routes = [
         'story_submissions'=>'story_submissions',
+        'csf_restore'=>'csf','csf_review'=>'csf','csf_toggle'=>'csf','csf_delete'=>'csf','csf_install'=>'csf',
         'save_legal_app'=>'apps_legal', 'publish_legal_app'=>'apps_legal', 'publish_legal_all'=>'apps_legal',
         'delete_legal_app'=>'apps_legal', 'create_legal_page'=>'apps_legal',
         'save_legal_page'=>'apps_legal', 'publish_legal_page'=>'apps_legal',
